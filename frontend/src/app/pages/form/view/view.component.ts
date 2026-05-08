@@ -1,7 +1,7 @@
-import { Component, OnInit, TemplateRef } from '@angular/core';
+﻿import { Component, OnInit, TemplateRef } from '@angular/core';
 import { FormService } from '../../../services/form.service';
 import { ToastService } from '../../../usable/toast.service';
-import { LocalDataSource } from 'ng2-smart-table';
+import { LocalDataSource } from 'angular2-smart-table';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NbDialogRef, NbDialogService } from '@nebular/theme';
 
@@ -45,7 +45,7 @@ export class ViewComponent implements OnInit {
         type: 'string',
       },
       description: {
-        title: 'Descripción',
+        title: 'DescripciÃ³n',
         type: 'html',
         valuePrepareFunction: function(cell, row) {
           return '<div title ="' + cell + '">' + (cell.length > 50 ? cell.slice(0,50) + '...' : cell) + '</div>';
@@ -92,7 +92,7 @@ export class ViewComponent implements OnInit {
         },
       },
       creation_date: {
-        title: 'Fecha Creación',
+        title: 'Fecha CreaciÃ³n',
         valuePrepareFunction: function(cell, row) {
           let date = new Date(cell);
           return date.toLocaleString();
@@ -268,12 +268,12 @@ export class ViewComponent implements OnInit {
         this.formService.clone(event.data.id, form_data).subscribe(
           response => {
             if (response['status']){
-              this.toastService.showToast('success', event.data.name, 'Se empezó el proceso de clonado, espera unos minutos y recarga la página.');
+              this.toastService.showToast('success', event.data.name, 'Se empezÃ³ el proceso de clonado, espera unos minutos y recarga la pÃ¡gina.');
               this.loading = true;
               this.router.navigateByUrl('/RefrshComponent', {skipLocationChange: true}).then(()=> this.router.navigate(["/pages/form/view/"]));
             }
           }, error => {
-            this.toastService.showToast('danger', 'Error', '¡Ha ocurrido un error, inténtalo más tarde!');
+            this.toastService.showToast('danger', 'Error', 'Â¡Ha ocurrido un error, intÃ©ntalo mÃ¡s tarde!');
           }
         );
       }
@@ -300,7 +300,7 @@ export class ViewComponent implements OnInit {
               this.toastService.showToast('success', event.data.name, 'Eliminado con exito.');
             }
           }, error => {
-            this.toastService.showToast('danger', 'Error', 'No tienes permiso para realizar esta acción.');
+            this.toastService.showToast('danger', 'Error', 'No tienes permiso para realizar esta acciÃ³n.');
           }
         );
       }
@@ -327,7 +327,7 @@ export class ViewComponent implements OnInit {
               this.toastService.showToast('success', event.data.name, 'Reactivado con exito.');
             }
           }, error => {
-            this.toastService.showToast('danger', 'Error', 'No tienes permiso para realizar esta acción.');
+            this.toastService.showToast('danger', 'Error', 'No tienes permiso para realizar esta acciÃ³n.');
           }
         );
       }

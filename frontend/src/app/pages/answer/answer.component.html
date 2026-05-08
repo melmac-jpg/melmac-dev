@@ -1,9 +1,9 @@
-
+﻿
 <nb-card *ngIf="permit_view" [nbSpinner]="loading" nbSpinnerStatus="primary" [hidden]="view_option != 0">
     <nb-card-header>
         <span [hidden]="option != 1">Papelera - </span>
         <label [hidden]="option == 2">Documentos {{option == 3 ? 'Diligenciando' : 'Recibidos'}} {{count}} de {{totCount}} </label>
-        <label [hidden]="option != 2">Respuestas Únicas Duplicadas {{count}} de {{totCount}} </label>
+        <label [hidden]="option != 2">Respuestas Ãšnicas Duplicadas {{count}} de {{totCount}} </label>
         <button type="button" nbButton status="basic" shape="rectangle" style="margin-left: 8px"
             class="btn_eraser" (click)="onNavigate('/pages/inbox/inactive')" [hidden]="[1,2,3].includes(option)"
             nbTooltip="Papelera" nbTooltipStatus="default" size="small">
@@ -25,7 +25,7 @@
         <button type="button" nbButton status="basic" shape="rectangle" style="margin-left: 8px"
             *ngIf="show_duplicate"
             class="btn_eraser" (click)="onNavigate('/pages/inbox/duplicate')" [hidden]="[1,2].includes(option)"
-            nbTooltip="Respuestas Únicas Duplicadas" nbTooltipStatus="default" size="small">
+            nbTooltip="Respuestas Ãšnicas Duplicadas" nbTooltipStatus="default" size="small">
             <nb-icon icon="copy-outline"></nb-icon>
         </button>
 
@@ -37,15 +37,15 @@
 
     </nb-card-header>
     <nb-card-body>
-        <ng2-smart-table class="table-answer" [settings]="settings" (create)="onCreate($event)" [source]="list_answer"
-        (userRowSelect)="onUserRowSelect($event)" (custom)="onCustom($event)"></ng2-smart-table>
+        <angular2-smart-table class="table-answer" [settings]="settings" (create)="onCreate($event)" [source]="list_answer"
+        (userRowSelect)="onUserRowSelect($event)" (custom)="onCustom($event)"></angular2-smart-table>
     </nb-card-body>
 </nb-card>
 
 <nb-card *ngIf="!permit_view">
   <nb-card-header>
     <div style="text-align: center;" >
-      No tienes permiso para ver esta sección. Contacte al administrador
+      No tienes permiso para ver esta secciÃ³n. Contacte al administrador
     </div>
   </nb-card-header>
 </nb-card>
@@ -95,10 +95,10 @@
             </div>
             <div class="col-12 col-md-3" style="text-align: center;">
                 <label class="label" *ngIf="row_data_select && !row_data_select.consecutive">
-                    Documento - Versión #{{ form_value.version }}
+                    Documento - VersiÃ³n #{{ form_value.version }}
                 </label>
                 <label class="label" *ngIf="row_data_select && row_data_select.consecutive">
-                  Documento - Versión #{{ version }}
+                  Documento - VersiÃ³n #{{ version }}
               </label>
                 <br>
                 <label class="label" *ngIf="row_data_select && !row_data_select.consecutive">{{ form_value.name }} </label>
@@ -106,7 +106,7 @@
             </div>
             <div class="col-12 col-md-3" style="text-align: center;">
                 <label class="label">
-                    Fecha de Envío
+                    Fecha de EnvÃ­o
                 </label>
                 <br>
                 <label class="label">{{ form_value.creation_date | date:'medium' }}</label>
@@ -116,7 +116,7 @@
                     Dispositivo - Estado
                 </label>
                 <br>
-                <label class="label">{{ form_value.source == 1 ? 'Web' : 'Móvil' }} - {{ form_value.online ? 'Online' : 'Offline' }}</label>
+                <label class="label">{{ form_value.source == 1 ? 'Web' : 'MÃ³vil' }} - {{ form_value.online ? 'Online' : 'Offline' }}</label>
             </div>
         </div>
     </div>
@@ -129,13 +129,13 @@
           <ng-container>
             <nb-card style="border-radius: 3px;">
               <nb-card-header class="modal-title-card-header" *ngIf="form.field_type == 10"> FIRMA BIO-FACIAL: {{form.sign.length}}</nb-card-header>
-              <nb-card-header class="modal-title-card-header" *ngIf="form.field_type == 18"> FIRMA CÉDULA: {{form.sign.length}}</nb-card-header>
+              <nb-card-header class="modal-title-card-header" *ngIf="form.field_type == 18"> FIRMA CÃ‰DULA: {{form.sign.length}}</nb-card-header>
               <nb-card-header class="modal-title-card-header" *ngIf="form.field_type == 22"> FIRMA OTP: {{form.sign.length}}</nb-card-header>
               <nb-card-body>
                 <div>
-                  <p class="text-justify" *ngIf="form.main_status == 0" > El proceso de autenticación y validación de cada firma presente en el documento se realizó correctamente y no se encontró ninguna irregularidad.</p>
-                  <p class="text-justify" *ngIf="form.main_status == 1" > El proceso de autenticación y validación de cada firma presente en el documento se realizó correctamente y se encontró una irregularidad que le sugerimos revisar. </p>
-                  <p class="text-justify" *ngIf="form.main_status == 2" > El proceso de autenticación y validación de cada firma presente en el documento ya que NO se completó correctamente, le sugerimos revisar los motivos.</p>
+                  <p class="text-justify" *ngIf="form.main_status == 0" > El proceso de autenticaciÃ³n y validaciÃ³n de cada firma presente en el documento se realizÃ³ correctamente y no se encontrÃ³ ninguna irregularidad.</p>
+                  <p class="text-justify" *ngIf="form.main_status == 1" > El proceso de autenticaciÃ³n y validaciÃ³n de cada firma presente en el documento se realizÃ³ correctamente y se encontrÃ³ una irregularidad que le sugerimos revisar. </p>
+                  <p class="text-justify" *ngIf="form.main_status == 2" > El proceso de autenticaciÃ³n y validaciÃ³n de cada firma presente en el documento ya que NO se completÃ³ correctamente, le sugerimos revisar los motivos.</p>
                 </div>
                 <div class="text-center" *ngIf="form.main_status == 2">
                   <img class="size-img" src="./assets/images/icons/melmac/MELMAC_FRAUDE.png">
@@ -208,7 +208,7 @@
       <nb-card>
         <nb-card-body >
           <p class="text-info-danger">
-            <span class="text-title-info-danger">¡ATENCIÓN!</span>   este documento ha sido cerrado de manera anticipada por sospecha de fraude.</p>
+            <span class="text-title-info-danger">Â¡ATENCIÃ“N!</span>   este documento ha sido cerrado de manera anticipada por sospecha de fraude.</p>
           <div class="text-center">
             <button  nbButton outline status="info" (click)="openModal(array_fraud, true )" >Ver</button>
           </div>
@@ -232,7 +232,7 @@
       </div><br>
         <div class="col-xxl-12">
             <div class="row">
-                <div *ngFor="let field of form.fields; let i=index;" class="col-12 col-md-6" [hidden]="field.type == 14 || (form_value.source == 1 && field.type == 11 && field.name=='Número de documento a validar biometricamente')">
+                <div *ngFor="let field of form.fields; let i=index;" class="col-12 col-md-6" [hidden]="field.type == 14 || (form_value.source == 1 && field.type == 11 && field.name=='NÃºmero de documento a validar biometricamente')">
                     <nb-card >
                         <nb-card-header>{{ i + 1 }}) {{ field.name }}</nb-card-header>
                         <nb-card-body *ngIf="(field.type != 11 && field.type != 7 && field.type != 8 && field.type != 9 && field.type != 10 && field.type != 17 && field.type != 18 && field.type != 20 && field.type != 22 && field.type != 23 && field.type != 25 && field.type != 26)">
@@ -245,7 +245,7 @@
                             <img *ngIf="field.answer != '' && field.type != 7 && field.type != 8 && field.type != 9" src="{{ field.answer.answer }}" style="width: 150px !important;">
                             <img *ngIf="field.answer != '' && field.type != 10 && field.type != 18 && field.type != 22 && isImage(field.answer)" src="{{ field.answer }}" style="width: 150px !important;">
                             <img *ngIf="field.answer != '' && (field.type == 7 || field.type == 9)" src="{{ field.answer }}" style="width: 150px !important;">
-                            <a *ngIf="field.answer != '' && field.type == 10 && field.answer.identification != '' " href="#" (click)="getPDFIns($event,field.field)"><br>Autenticación Cédula {{ field.answer.identification }}</a>
+                            <a *ngIf="field.answer != '' && field.type == 10 && field.answer.identification != '' " href="#" (click)="getPDFIns($event,field.field)"><br>AutenticaciÃ³n CÃ©dula {{ field.answer.identification }}</a>
                         </nb-card-body>
                         <nb-card-body *ngIf="field.type == 11">
                           {{ getIdentification(field.answer) }}
@@ -314,7 +314,7 @@
 
   <nb-card *ngIf="enroll_data" [nbSpinner]="loading || loading_element" [hidden]="pdf_view">
     <nb-card-header>
-      Inscripción {{ enroll_data.name }}
+      InscripciÃ³n {{ enroll_data.name }}
     </nb-card-header>
     <nb-card-body>
       <div class="col-xxl-12">

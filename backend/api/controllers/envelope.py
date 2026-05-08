@@ -103,13 +103,15 @@ class EnvelopeList(APIView):
                         state=True
                     )
 
+                    from django.core.files.storage import default_storage
                     folder = str(envelope_version_form_val.template)
-                    path = settings.MEDIA_ROOT + folder
+                    if folder.startswith('/'): folder = folder[1:]
                     template = ''
-                    with open(path, 'rb+') as file:
-                        content = file.read()
-                        content = 'data:application/pdf;base64,' + base64.b64encode(content).decode()
-                        template = content
+                    if default_storage.exists(folder):
+                        with default_storage.open(folder, 'rb') as file:
+                            content = file.read()
+                            content = 'data:application/pdf;base64,' + base64.b64encode(content).decode()
+                            template = content
 
                     envelope_list.append({
                         'id': envelope_val['id'],
@@ -173,7 +175,7 @@ class EnvelopeList(APIView):
                             env_version_form = Envelope_Version_Form.objects.get(id=form['id'], envelope_version=envelope_version_val)
                             # Obtener Archivo
                             str_template = str(env_version_form.template)
-                            path = settings.MEDIA_ROOT + str_template
+                            if str_template.startswith('/'): str_template = str_template[1:]
                         except Envelope_Version_Form.DoesNotExist:
                             form_exist = False
                     else:
@@ -181,39 +183,44 @@ class EnvelopeList(APIView):
                         env_version_form.envelope_version = envelope_version_val
                         # Obtener/Crear Archivo.
                         file_name = str(datetime.now().strftime("%d%m%Y-%H%M%S-%f")) + ".pdf"
-                        path = settings.MEDIA_ROOT + folder
-                        if not os.path.exists(path):
-                            os.makedirs(path)
-                        path += file_name
                         str_template = folder + file_name
+                        if str_template.startswith('/'): str_template = str_template[1:]
 
                     if form_exist:
                         env_version_form.name = form['name']
                         create = 'create' in form and form['create']
                         if 'data' in form and form['data']:
+                            from django.core.files.storage import default_storage
+                            from django.core.files.base import ContentFile
+                            import tempfile
 
                             if create:
                                 # Crea documento en blanco
-                                result_file = open(path, "w+b")
-                                generate_pdf(
-                                    'base.html',
-                                    file_object=result_file,
-                                    context={
-                                        'size': form['data']['format'],
-                                        'pages': range(int(form['data']['pages'])),
-                                    })
-                                result_file.close()
+                                with tempfile.NamedTemporaryFile(suffix=".pdf") as temp_file:
+                                    generate_pdf(
+                                        'base.html',
+                                        file_object=temp_file,
+                                        context={
+                                            'size': form['data']['format'],
+                                            'pages': range(int(form['data']['pages'])),
+                                        })
+                                    temp_file.seek(0)
+                                    if default_storage.exists(str_template):
+                                        default_storage.delete(str_template)
+                                    default_storage.save(str_template, ContentFile(temp_file.read()))
                             else:
                                 # Guardar archivo
-                                with open(path, 'wb+') as file:
-                                    file.write(base64.decodebytes(bytearray(form['data'].replace('data:application/pdf;base64,','').encode())))
+                                file_content = base64.decodebytes(bytearray(form['data'].replace('data:application/pdf;base64,','').encode()))
+                                if default_storage.exists(str_template):
+                                    default_storage.delete(str_template)
+                                default_storage.save(str_template, ContentFile(file_content))
 
                             if 'id' in form and form['id'] != '':
                                 Env_Form_Field.objects.filter(envelope_version_form=env_version_form).update(state=False)
                             env_version_form.template = str_template
                         env_version_form.position = index + 1
                         env_version_form.save()
-                        response['forms'].append(assing_data_pdf(path, env_version_form, create))
+                        response['forms'].append(assing_data_pdf(str_template, env_version_form, create))
                         # Se remueve de la lista de inactivos.
                         if 'id' in data and data['id'] != '':
                             try:
@@ -389,25 +396,31 @@ class EnvelopeList(APIView):
 
 
 def assing_data_pdf(path, env_ver_form, create):
+    from django.core.files.storage import default_storage
     temp = {
         'name': env_ver_form.name,
         'pages' : [],
         'pages_count': 0,
         'id': env_ver_form.id
     }
-    pdf_template = PdfFileReader(open(path, 'rb'))
-    pages = pdf_template.getNumPages()
-    temp['pages_count'] = pages
-    for page_i in range(0, pages if pages else 0):
-        measures = pdf_template.getPage(page_i).mediaBox
-        width = float(measures[2])
-        height = float(measures[3])
-        temp['pages'].append({
-            'width': width,
-            'height': height,
-        })
+    if path.startswith('/'): path = path[1:]
+    if not default_storage.exists(path):
+        return temp
+
+    with default_storage.open(path, 'rb') as f:
+        pdf_template = PdfFileReader(f)
+        pages = pdf_template.getNumPages()
+        temp['pages_count'] = pages
+        for page_i in range(0, pages if pages else 0):
+            measures = pdf_template.getPage(page_i).mediaBox
+            width = float(measures[2])
+            height = float(measures[3])
+            temp['pages'].append({
+                'width': width,
+                'height': height,
+            })
     if create:
-        with open(path, 'rb') as file:
+        with default_storage.open(path, 'rb') as file:
             content = file.read()
             temp['src'] = base64.b64encode(content).decode()
     return temp
@@ -643,13 +656,15 @@ def get_fields(request):
                 'id': form.id,
                 'data': None
             }
+            from django.core.files.storage import default_storage
             folder = str(form.template)
-            path = settings.MEDIA_ROOT + folder
-            with open(path, 'rb+') as file:
-                content = file.read()
-                content = 'data:application/pdf;base64,' + base64.b64encode(content).decode()
-                temp['data'] = content
-            temp = temp | assing_data_pdf(path, form, False)
+            if folder.startswith('/'): folder = folder[1:]
+            if default_storage.exists(folder):
+                with default_storage.open(folder, 'rb') as file:
+                    content = file.read()
+                    content = 'data:application/pdf;base64,' + base64.b64encode(content).decode()
+                    temp['data'] = content
+            temp = temp | assing_data_pdf(folder, form, False)
             form_ids.append(temp['id'])
             form_templates.append(temp)
 

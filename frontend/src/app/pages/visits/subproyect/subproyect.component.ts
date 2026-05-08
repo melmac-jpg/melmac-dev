@@ -1,10 +1,10 @@
-import { Component, OnInit } from '@angular/core';
+﻿import { Component, OnInit } from '@angular/core';
 import { NbDialogRef, NbDialogService } from '@nebular/theme';
 import { ActivatedRoute, Router } from '@angular/router';
 import { VisitsService } from '../../../services/visits.service';
 import { SwitchService } from '../../../services/switch.service';
 import { ModalsSubComponent } from './modals-sub/modals-sub.component';
-import { LocalDataSource } from 'ng2-smart-table';
+import { LocalDataSource } from 'angular2-smart-table';
 import { Location } from '@angular/common';
 
 @Component({
@@ -45,7 +45,7 @@ export class SubproyectComponent implements OnInit {
         },
         {
           name: 'programming',
-          title: '<i title="programación" class="nb-layout-sidebar-right"></i>'
+          title: '<i title="programaciÃ³n" class="nb-layout-sidebar-right"></i>'
         },
         {
           name: 'link',
@@ -72,7 +72,7 @@ export class SubproyectComponent implements OnInit {
         type: 'string',
       },
       description: {
-        title: 'Descripción',
+        title: 'DescripciÃ³n',
         type: 'string',
       },
     },

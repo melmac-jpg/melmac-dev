@@ -5,7 +5,7 @@ import { Location } from '@angular/common';
 import { FormService } from '../../../services/form.service';
 import { AssociateService } from '../../../services/associate.service';
 import { AnswerService } from '../../../services/answer.service';
-import { LocalDataSource } from 'ng2-smart-table';
+import { LocalDataSource } from 'angular2-smart-table';
 import { NbDialogRef, NbDialogService } from '@nebular/theme';
 import { ToastService } from '../../../usable/toast.service';
 import { Observable, of } from 'rxjs';
@@ -71,7 +71,7 @@ export class AssociateComponent implements OnInit {
     },
     columns: {
       shared_media: {
-        title: 'Medio de envió',
+        title: 'Medio de enviÃ³',
         type: 'string',
       },
       shared_to: {
@@ -251,11 +251,11 @@ export class AssociateComponent implements OnInit {
     if (view == 3) {
       if (this.send_state && (this.max_send == null || this.max_send <= 0)) {
         open_dialog = false;
-        this.toastService.showToast('warning', 'Datos', 'El máximo de envíos no debe ser cero o estar vacío.');
+        this.toastService.showToast('warning', 'Datos', 'El mÃ¡ximo de envÃ­os no debe ser cero o estar vacÃ­o.');
       }
       if (this.date_state && (this.max_date == null || this.max_date == '')) {
         open_dialog = false;
-        this.toastService.showToast('warning', 'Datos', 'La fecha de vencimiento no debe estar incompleta o vacía.');
+        this.toastService.showToast('warning', 'Datos', 'La fecha de vencimiento no debe estar incompleta o vacÃ­a.');
       }
     }
     this.view = view;
@@ -309,8 +309,8 @@ export class AssociateComponent implements OnInit {
         const file = new Blob([res], {type: res.type});
 
         // IE
-        if (window.navigator && window.navigator.msSaveOrOpenBlob) {
-          window.navigator.msSaveOrOpenBlob(file);
+        if (window.navigator && (window.navigator as any).msSaveOrOpenBlob) {
+          (window.navigator as any).msSaveOrOpenBlob(file);
           return;
         }
 
@@ -494,15 +494,15 @@ export class AssociateComponent implements OnInit {
   validatePublucLink() {
     if(this.publicLink) {
       if(!this.date_state && !this.send_state) {
-        this.toastService.showToast('warning', 'Datos', 'Debes seleccionar al menos una opción para la fecha de vencimiento o el máximo de envíos.');
+        this.toastService.showToast('warning', 'Datos', 'Debes seleccionar al menos una opciÃ³n para la fecha de vencimiento o el mÃ¡ximo de envÃ­os.');
         return false;
       }
       if (this.date_state && (this.max_date == null || this.max_date == '')) {
-        this.toastService.showToast('warning', 'Datos', 'La fecha de vencimiento no debe estar incompleta o vacía.');
+        this.toastService.showToast('warning', 'Datos', 'La fecha de vencimiento no debe estar incompleta o vacÃ­a.');
         return false;
       }
       if (this.send_state && (this.max_send == null || this.max_send <= 0)) {
-        this.toastService.showToast('warning', 'Datos', 'El máximo de envíos no debe ser cero o estar vacío.');
+        this.toastService.showToast('warning', 'Datos', 'El mÃ¡ximo de envÃ­os no debe ser cero o estar vacÃ­o.');
         return false;
       }
     }
@@ -770,13 +770,13 @@ export class AssociateDialogComponent implements OnInit{
         this.toastService.showToast('warning', 'Compartir', 'Especifica al menos un destinatario valido.');
       }
     } else {
-      this.toastService.showToast('warning', 'Compartir', 'Selecciona el medio de envió.');
+      this.toastService.showToast('warning', 'Compartir', 'Selecciona el medio de enviÃ³.');
     }
   }
 
   optionMessages() {
-    return this.option_share == '2' || this.option_share == '3' ? "El Número Telefónico"
-    : this.option_share == '1' ? "El Correo Electrónico"
+    return this.option_share == '2' || this.option_share == '3' ? "El NÃºmero TelefÃ³nico"
+    : this.option_share == '1' ? "El Correo ElectrÃ³nico"
     : '';
   }
 
@@ -829,7 +829,7 @@ export class AssociateDialogComponent implements OnInit{
     switch (this.option_share) {
       // Email
       case '1':
-        var REGEX = /^[a-zA-Z0-9.!#$%&’*+/=?^_`{|}~-]+@[a-zA-Z0-9-.]+[.][a-zA-Z0-9.-]{2,}$/;
+        var REGEX = /^[a-zA-Z0-9.!#$%&â€™*+/=?^_`{|}~-]+@[a-zA-Z0-9-.]+[.][a-zA-Z0-9.-]{2,}$/;
         data = data.trim();
         break;
       // Numero

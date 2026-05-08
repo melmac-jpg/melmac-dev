@@ -2252,8 +2252,13 @@ class DigitalDetail(APIView):
             form_digital_val = Form_Digital.objects.get(form_enterprise=form_val)
 
             # Información del pdf
-            pdf_template_file = settings.MEDIA_ROOT + '/' + str(form_digital_val.template)
-            pdf_template = PdfReader(open(pdf_template_file, 'rb'))
+            pdf_template_file = str(form_digital_val.template)
+            if pdf_template_file.startswith('/'): pdf_template_file = pdf_template_file[1:]
+            from django.core.files.storage import default_storage
+            if default_storage.exists(pdf_template_file):
+                pdf_template = PdfReader(default_storage.open(pdf_template_file, 'rb'))
+            else:
+                return Response(response, status=status_response)
             pages = len(pdf_template.pages)
             measures = pdf_template.pages[0].mediabox
             width = float(measures[2])
@@ -2485,9 +2490,13 @@ def get_pdf(request, pk):
         form_val = Form_Enterprise.objects.get(id=pk, enterprise_id=user_val.enterprise_id)
         form_digital_val = Form_Digital.objects.get(form_enterprise=form_val)
 
-        pdf_template_file = settings.MEDIA_ROOT + '/' + str(form_digital_val.template)
-        with open(pdf_template_file, 'rb') as f:
-            file_data = f.read()
+        from django.core.files.storage import default_storage
+        pdf_template_file = str(form_digital_val.template)
+        if pdf_template_file.startswith('/'): pdf_template_file = pdf_template_file[1:]
+        file_data = b""
+        if default_storage.exists(pdf_template_file):
+            with default_storage.open(pdf_template_file, 'rb') as f:
+                file_data = f.read()
 
         # sending response
         response = HttpResponse(file_data, content_type='application/pdf')
@@ -2854,11 +2863,18 @@ def get_pdf_token(request, token, idUser):
             form_link_val = Form_Link.objects.get(token_link=token, state=True)
             form_digital_val = Form_Digital.objects.get(form_enterprise_id=form_link_val.form_enterprise_id)
 
-            result_pdf_path = settings.MEDIA_ROOT + '/' + str(form_digital_val.template)
+            result_pdf_path = str(form_digital_val.template)
+            if result_pdf_path.startswith('/'): result_pdf_path = result_pdf_path[1:]
 
         # return pdf
-        with open(result_pdf_path, 'rb') as f:
-            file_data = f.read()
+        from django.core.files.storage import default_storage
+        file_data = b""
+        if default_storage.exists(result_pdf_path):
+            with default_storage.open(result_pdf_path, 'rb') as f:
+                file_data = f.read()
+        elif os.path.exists(result_pdf_path):
+            with open(result_pdf_path, 'rb') as f:
+                file_data = f.read()
 
 
         # sending response
@@ -3599,7 +3615,11 @@ def forward_handwritten_pdf(request):
       try:
         msg = EmailMultiAlternatives(subject, text_content, from_email, arrayemail)
         msg.attach_alternative(html_message, "text/html")
-        msg.attach_file(settings.MEDIA_ROOT + '/'+str(enterprise.id)+'/sign_doc/' +  name_document)
+        from django.core.files.storage import default_storage
+        file_path = str(enterprise.id) + '/sign_doc/' + name_document
+        if default_storage.exists(file_path):
+            with default_storage.open(file_path, 'rb') as f:
+                msg.attach(name_document, f.read(), 'application/pdf')
         msg.send()
         arrayemailname.append(email)
       except Exception as err:
@@ -3610,9 +3630,14 @@ def forward_handwritten_pdf(request):
 
 @api_view(['POST'])
 def list_handwritten_pdf(request):
+    from django.core.files.storage import default_storage
     response = {}
     response['status'] = True
-    contenido = os.listdir(settings.MEDIA_ROOT + '/11/sign_doc/')
+    try:
+        dirs, files = default_storage.listdir('11/sign_doc/')
+        contenido = files
+    except Exception:
+        contenido = []
     response['date'] = contenido
     return Response(response)
 

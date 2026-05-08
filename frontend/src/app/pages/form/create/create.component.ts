@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, OnDestroy, OnInit, Type, ViewChild } from '@angular/core';
+﻿import { ChangeDetectorRef, Component, OnDestroy, OnInit, Type, ViewChild } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, NavigationExtras, Router } from '@angular/router';
 import { CdkDragDrop, moveItemInArray, transferArrayItem } from '@angular/cdk/drag-drop';
@@ -6,7 +6,7 @@ import { CdkDragDrop, moveItemInArray, transferArrayItem } from '@angular/cdk/dr
 import { FormService } from '../../../services/form.service';
 import { DigitalService } from '../../../services/digital.service';
 import { ToastService } from '../../../usable/toast.service';
-import { LocalDataSource } from 'ng2-smart-table';
+import { LocalDataSource } from 'angular2-smart-table';
 
 import { NbDialogService, NbDialogRef } from '@nebular/theme';
 import { NbPopoverDirective, NbPosition, NbTrigger } from '@nebular/theme';
@@ -25,7 +25,7 @@ export class CreateComponent implements OnInit, OnDestroy {
   id = null;
   version = null;
   title_component = 'Crear documento';
-  end_component = '¡Documento Guardado!';
+  end_component = 'Â¡Documento Guardado!';
 
   // Step and views
   create_process = true;
@@ -187,7 +187,7 @@ export class CreateComponent implements OnInit, OnDestroy {
     {
       key: 2,
       answer_value: 2,
-      label: 'Fecha de Envió',
+      label: 'Fecha de EnviÃ³',
       field_type: '4',
     },
     {
@@ -199,19 +199,19 @@ export class CreateComponent implements OnInit, OnDestroy {
     {
       key: 4,
       answer_value: 4,
-      label: 'Número Identificación Usuario',
+      label: 'NÃºmero IdentificaciÃ³n Usuario',
       field_type: '1',
     },
     {
       key: 5,
       answer_value: 5,
-      label: 'Correo Electrónico Usuario',
+      label: 'Correo ElectrÃ³nico Usuario',
       field_type: '1',
     },
     {
       key: 6,
       answer_value: 100,
-      label: 'Configuración Adicional',
+      label: 'ConfiguraciÃ³n Adicional',
       field_type: '1000',
     },
   ];
@@ -232,21 +232,21 @@ export class CreateComponent implements OnInit, OnDestroy {
   data_identifications = [
     { 'key': 'A', 'value': 1, 'label': 'Registro civil de nacimiento' },
     { 'key': 'B', 'value': 2, 'label': 'Tarjeta de identidad' },
-    { 'key': 'C', 'value': 3, 'label': 'Cédula de ciudadanía' },
-    { 'key': 'D', 'value': 4, 'label': 'Tarjeta de extranjería' },
-    { 'key': 'E', 'value': 5, 'label': 'Cédula de extranjería' },
+    { 'key': 'C', 'value': 3, 'label': 'CÃ©dula de ciudadanÃ­a' },
+    { 'key': 'D', 'value': 4, 'label': 'Tarjeta de extranjerÃ­a' },
+    { 'key': 'E', 'value': 5, 'label': 'CÃ©dula de extranjerÃ­a' },
     { 'key': 'F', 'value': 6, 'label': 'NIT' },
     { 'key': 'G', 'value': 7, 'label': 'Pasaporte' },
   ]
 
   // Tipos de Documento
   type_identification = [
-    {'key': 'A', 'id': 1, 'name': 'Cédula de ciudadanía'},
+    {'key': 'A', 'id': 1, 'name': 'CÃ©dula de ciudadanÃ­a'},
     {'key': 'B', 'id': 2, 'name': 'Tarjeta de identidad'},
-    {'key': 'C', 'id': 3, 'name': 'Cédula de extranjería'},
+    {'key': 'C', 'id': 3, 'name': 'CÃ©dula de extranjerÃ­a'},
     {'key': 'D', 'id': 4, 'name': 'Pasaporte'},
     {'key': 'E', 'id': 5, 'name': 'Permiso de permanencia'},
-    {'key': 'F', 'id': 6, 'name': 'Permiso por protección temporal'},
+    {'key': 'F', 'id': 6, 'name': 'Permiso por protecciÃ³n temporal'},
   ];
 
   param_visit;
@@ -347,7 +347,7 @@ export class CreateComponent implements OnInit, OnDestroy {
     clearInterval(this.interval_ia);
   }
 
-  // --- Creación ---
+  // --- CreaciÃ³n ---
 
   // Valida el archivo y su tipo
   onFileSelected(event, type){
@@ -395,7 +395,7 @@ export class CreateComponent implements OnInit, OnDestroy {
 
       this.name = this.createForm.controls['name'].value;
       this.description = this.createForm.controls['description'].value;
-      // servicio de creación
+      // servicio de creaciÃ³n
       const formData = new FormData();
       if (this.id != null) {
         formData.append("id", this.id);
@@ -504,7 +504,7 @@ export class CreateComponent implements OnInit, OnDestroy {
           }
 
           this.form_field_original = Object.assign([], response['form']['fields']);
-          this.form_field = this.form_field.filter(item => !(item.field_type === '11' && item.label === 'Número de documento a validar biometricamente'));
+          this.form_field = this.form_field.filter(item => !(item.field_type === '11' && item.label === 'NÃºmero de documento a validar biometricamente'));
           // this.form = new Object({components: response['form']['fields']});
           // this.form_content = {components: JSON.parse(JSON.stringify(response['form']['fields']))};
           this.loading = false;
@@ -560,7 +560,7 @@ export class CreateComponent implements OnInit, OnDestroy {
   toggle_pin(checked: boolean) {
     this.is_pin = checked;
   }
-  // --- Creación Consecutivo ---
+  // --- CreaciÃ³n Consecutivo ---
   getFormConsecutiveData(){
     this.loading = true;
     this.formService.get_data_consecutive(this.id).subscribe(
@@ -603,7 +603,7 @@ export class CreateComponent implements OnInit, OnDestroy {
               name: consecutive['name'],
             })
 
-            // Sección con sus campos.
+            // SecciÃ³n con sus campos.
             this.field_consecutive.push({
               id: consecutive['id'],
               name: consecutive['name'],
@@ -737,7 +737,7 @@ export class CreateComponent implements OnInit, OnDestroy {
         this.list_field_get = [];
       }, 500);
     } else {
-      this.toastService.showToast('warning', 'Sección', 'Datos incompletos.');
+      this.toastService.showToast('warning', 'SecciÃ³n', 'Datos incompletos.');
     }
   }
 
@@ -749,10 +749,10 @@ export class CreateComponent implements OnInit, OnDestroy {
         moveItemInArray(event.container.data, event.previousIndex, event.currentIndex);
       }else{
         if(event.previousIndex == 0 || event.previousIndex == 1 || event.previousIndex == 2){
-          this.toastService.showToast('warning', 'Estructura del documento', '¡Este campo no permite moverse, puede alterar la función del documento!');
+          this.toastService.showToast('warning', 'Estructura del documento', 'Â¡Este campo no permite moverse, puede alterar la funciÃ³n del documento!');
         }else{
           if(event.currentIndex == 0 || event.currentIndex == 1 || event.currentIndex == 2){
-            this.toastService.showToast('warning', 'Estructura del documento', '¡No se permite realizar este movimiento, puede alterar la función del documento!');
+            this.toastService.showToast('warning', 'Estructura del documento', 'Â¡No se permite realizar este movimiento, puede alterar la funciÃ³n del documento!');
           }else{
             moveItemInArray(event.container.data, event.previousIndex, event.currentIndex);
           }
@@ -772,13 +772,13 @@ export class CreateComponent implements OnInit, OnDestroy {
         if(event.currentIndex == 0 || event.currentIndex == 1 || event.currentIndex == 2){
           create = false;
           this.form_field.splice(event.currentIndex, 1);
-          this.toastService.showToast('warning', 'Estructura del documento', '¡No se permite realizar este movimiento, puede alterar la función del documento!');
+          this.toastService.showToast('warning', 'Estructura del documento', 'Â¡No se permite realizar este movimiento, puede alterar la funciÃ³n del documento!');
         }
       }
       if (this.form_field.length > 70) {
         create = false;
         this.form_field.splice(event.currentIndex, 1);
-        this.toastService.showToast('warning', 'Cantidad Máxima', '¡Solo se permiten 70 campos por sección!');
+        this.toastService.showToast('warning', 'Cantidad MÃ¡xima', 'Â¡Solo se permiten 70 campos por secciÃ³n!');
       } else if (field_data['field_type'] == '7') {
         let count_sign = 0;
         this.form_field.forEach(input => {
@@ -789,7 +789,7 @@ export class CreateComponent implements OnInit, OnDestroy {
         if (count_sign > 6) {
           create = false;
           this.form_field.splice(event.currentIndex, 1);
-          this.toastService.showToast('warning', 'Campo Firma Digitalizada', '¡Solo se permiten 6 campos de este tipo!');
+          this.toastService.showToast('warning', 'Campo Firma Digitalizada', 'Â¡Solo se permiten 6 campos de este tipo!');
         }
       } else if (field_data['field_type'] == '10') {
         let count_bio = 0;
@@ -801,7 +801,7 @@ export class CreateComponent implements OnInit, OnDestroy {
         if (count_bio > 4) {
           create = false;
           this.form_field.splice(event.currentIndex, 1);
-          this.toastService.showToast('warning', 'Campo Firma Biométrica', '¡Solo se permiten 4 campos de este tipo!');
+          this.toastService.showToast('warning', 'Campo Firma BiomÃ©trica', 'Â¡Solo se permiten 4 campos de este tipo!');
         }
       } else if (field_data['field_type'] == '15') {
         let count = 0;
@@ -813,7 +813,7 @@ export class CreateComponent implements OnInit, OnDestroy {
         if (count > 1) {
           create = false;
           this.form_field.splice(event.currentIndex, 1);
-          this.toastService.showToast('warning', 'Campo Ubicación', '¡Solo se permite 1 campo de este tipo!');
+          this.toastService.showToast('warning', 'Campo UbicaciÃ³n', 'Â¡Solo se permite 1 campo de este tipo!');
         }
       } else if (field_data['field_type'] == '17') {
         let count_table = 0;
@@ -825,7 +825,7 @@ export class CreateComponent implements OnInit, OnDestroy {
         if (count_table > 4) {
           create = false;
           this.form_field.splice(event.currentIndex, 1);
-          this.toastService.showToast('warning', 'Campo Tabla', '¡Solo se permiten 4 campos de este tipo!');
+          this.toastService.showToast('warning', 'Campo Tabla', 'Â¡Solo se permiten 4 campos de este tipo!');
         }
       } else if (field_data['field_type'] == '18') {
           let count_firmDoc = 0;
@@ -837,7 +837,7 @@ export class CreateComponent implements OnInit, OnDestroy {
           if (count_firmDoc > 4) {
             create = false;
             this.form_field.splice(event.currentIndex, 1);
-            this.toastService.showToast('warning', 'Campo Firma con documento', '¡Solo se permiten 4 campos de este tipo!');
+            this.toastService.showToast('warning', 'Campo Firma con documento', 'Â¡Solo se permiten 4 campos de este tipo!');
           }
       } else if (field_data['field_type'] == '24') {
           let count_serie = 0;
@@ -849,7 +849,7 @@ export class CreateComponent implements OnInit, OnDestroy {
           if (count_serie > 1) {
             create = false;
             this.form_field.splice(event.currentIndex, 1);
-            this.toastService.showToast('warning', 'Campo Número de serie', '¡Solo se permite 1 campo de este tipo!');
+            this.toastService.showToast('warning', 'Campo NÃºmero de serie', 'Â¡Solo se permite 1 campo de este tipo!');
           }
       }
 
@@ -926,7 +926,7 @@ export class CreateComponent implements OnInit, OnDestroy {
         this.pdf_process = false;
         this.loading = false;
       } else {
-        this.toastService.showToast('warning', 'Sección', 'Tienes que agregar 2 o mas secciones a la secuencia.');
+        this.toastService.showToast('warning', 'SecciÃ³n', 'Tienes que agregar 2 o mas secciones a la secuencia.');
       }
     } else {
       if (this.form_field.length > 0) {
@@ -982,7 +982,7 @@ export class CreateComponent implements OnInit, OnDestroy {
           }
         });
       } else {
-        this.toastService.showToast('warning', 'Fatan Datos', 'Debes de agregar mínimo un campo a la sección');
+        this.toastService.showToast('warning', 'Fatan Datos', 'Debes de agregar mÃ­nimo un campo a la secciÃ³n');
       }
     }
   }
@@ -1000,7 +1000,7 @@ export class CreateComponent implements OnInit, OnDestroy {
           let key_field = 1;
           this.forms.forEach(form => {
             form['fields'].forEach(field => {
-              if (field['field_type'] != '8' && field['field_type'] != '14' && (field['label'] != 'Número de documento a validar biometricamente')) {
+              if (field['field_type'] != '8' && field['field_type'] != '14' && (field['label'] != 'NÃºmero de documento a validar biometricamente')) {
                 this.fields_id[field['field']] = key_field;
                 key_field++;
               }
@@ -1011,7 +1011,7 @@ export class CreateComponent implements OnInit, OnDestroy {
           this.height = this.pages[0]['height'];
 
           // this.fields = response['data']['form']['fields'];
-          // Condicional de cuando es actualización
+          // Condicional de cuando es actualizaciÃ³n
           this.fields_drag = response['data']['digital'];
           this.fields_drag_original = JSON.stringify(response['data']['digital']);
           this.columns_additional = response['data']['data_additional']
@@ -1038,7 +1038,7 @@ export class CreateComponent implements OnInit, OnDestroy {
 
   // --- PDF ---
 
-  // Cambios y actualización del elemento
+  // Cambios y actualizaciÃ³n del elemento
   pageChange(value) {
     this.page = value;
     this.width = this.pages[value-1]['width'];
@@ -1204,9 +1204,9 @@ export class CreateComponent implements OnInit, OnDestroy {
   dateChange(value): void {
     // Opciones
     // 0 - Completa
-    // 1 - Día
+    // 1 - DÃ­a
     // 2 - Mes
-    // 3 - Año
+    // 3 - AÃ±o
     if (value.length > 0) {
       this.option = value[0];
     } else {
@@ -1247,11 +1247,11 @@ export class CreateComponent implements OnInit, OnDestroy {
     this.cd.markForCheck();
   }
 
-  // País
+  // PaÃ­s
   countryChange(value): void {
     // Opciones
     // 0 - Completa
-    // 1 - País
+    // 1 - PaÃ­s
     // 2 - Departamneto
     // 3 - Ciudad
     if (value.length > 0) {
@@ -1295,7 +1295,7 @@ export class CreateComponent implements OnInit, OnDestroy {
   OTPChange(value): void {
     // Opciones
     // 0 - Email
-    // 1 - Teléfono
+    // 1 - TelÃ©fono
     if (value.length > 0) {
       this.option = value[0];
     } else {
@@ -1374,7 +1374,7 @@ export class CreateComponent implements OnInit, OnDestroy {
     this.cd.markForCheck();
   }
 
-  // Campo Firma con Cédula
+  // Campo Firma con CÃ©dula
   signIdentificationChange(value): void {
     if (value.length > 0) {
       this.option = value[0];
@@ -1447,7 +1447,7 @@ export class CreateComponent implements OnInit, OnDestroy {
     this.cd.markForCheck();
   }
 
-  // Configuración Adicional
+  // ConfiguraciÃ³n Adicional
   additionalDataUser() {
     const dialogRef = this.dialogService.open(ModalAdditionalComponent, {closeOnBackdropClick: false, context:{
       data: {
@@ -1479,7 +1479,7 @@ export class CreateComponent implements OnInit, OnDestroy {
 
     let x = 0;
     let y = 0;
-    // Obtiene el tamaño para el campo firma
+    // Obtiene el tamaÃ±o para el campo firma
     let line_type = ['1','2','5','6','25'];
     let file_type = ['7','9','10','18','22'];
     if (file_type.includes(this.field['field_type'])) {
@@ -1503,7 +1503,7 @@ export class CreateComponent implements OnInit, OnDestroy {
       this.column_type = null;
     }
     let top = '0';
-    // Ubicación del elemento en pantallas grandes
+    // UbicaciÃ³n del elemento en pantallas grandes
     let contet_layput = document.getElementsByClassName('scrollable-container');
     if (contet_layput[0].parentElement.offsetWidth > 767) {
       if ((contet_layput[0].scrollTop * 0.7) > this.height) {
@@ -1570,7 +1570,7 @@ export class CreateComponent implements OnInit, OnDestroy {
     return letters;
   }
 
-  // Tamaño de la plantilla
+  // TamaÃ±o de la plantilla
   getHeight() {
     return 'height: ' + this.height + 'px;';
   }
@@ -1586,7 +1586,7 @@ export class CreateComponent implements OnInit, OnDestroy {
     //  + '. '
     if (field['field_type'] == '3' || field['field_type'] == '12' || field['field_type'] == '13') {
       if (field['option'] == '1') {
-        // Busca el nombre de la opción
+        // Busca el nombre de la opciÃ³n
         let position = field['data']['values'].map(function(e) { return e.value; }).indexOf(field['option_value']);
         label += this.getKeyLetter(position) + '.' + field['label'] + ' - ' + field['data']['values'][position]['label'];
       } else {
@@ -1622,13 +1622,13 @@ export class CreateComponent implements OnInit, OnDestroy {
           label += 'G.Valor-'+field['label']+'-Tipo de Documento';
           break;
         case '7':
-          label += 'H.Valor-'+field['label']+'-Número de Identificación';
+          label += 'H.Valor-'+field['label']+'-NÃºmero de IdentificaciÃ³n';
           break;
         case '8':
           label += 'I.Valor-'+field['label']+'-Estado de Vida';
           break;
         case '9':
-          label += 'J.Valor-'+field['label']+'-Fecha de Expedición';
+          label += 'J.Valor-'+field['label']+'-Fecha de ExpediciÃ³n';
           break;
         case '12':
           label += 'K.Valor-'+field['label']+'-Fecha de Nacimiento';
@@ -1640,7 +1640,7 @@ export class CreateComponent implements OnInit, OnDestroy {
           label += 'M.Valor-'+field['label']+'-Correo';
           break;
         case '11':
-          label += 'N.Valor-'+field['label']+'-Teléfono';
+          label += 'N.Valor-'+field['label']+'-TelÃ©fono';
           break;
         default:
           break;
@@ -1652,13 +1652,13 @@ export class CreateComponent implements OnInit, OnDestroy {
           name_option = 'A.Completa - '
           break;
         case '1':
-          name_option = 'B.Día - '
+          name_option = 'B.DÃ­a - '
           break;
         case '2':
           name_option = 'C.Mes - '
           break;
         case '3':
-          name_option = 'D.Año - '
+          name_option = 'D.AÃ±o - '
           break;
         case '4':
           name_option = 'E.Fecha - '
@@ -1735,13 +1735,13 @@ export class CreateComponent implements OnInit, OnDestroy {
             label += 'G.Valor-'+field['label']+'-Tipo de Documento';
             break;
           case '7':
-            label += 'H.Valor-'+field['label']+'-Número de Identificación';
+            label += 'H.Valor-'+field['label']+'-NÃºmero de IdentificaciÃ³n';
             break;
           case '8':
             label += 'I.Valor-'+field['label']+'-Estado de Vida';
             break;
           case '9':
-            label += 'J.Valor-'+field['label']+'-Fecha de Expedición';
+            label += 'J.Valor-'+field['label']+'-Fecha de ExpediciÃ³n';
             break;
           case '12':
             label += 'K.Valor-'+field['label']+'-Fecha de Nacimiento';
@@ -1753,7 +1753,7 @@ export class CreateComponent implements OnInit, OnDestroy {
             label += 'M.Valor-'+field['label']+'-Correo';
             break;
           case '11':
-            label += 'N.Valor-'+field['label']+'-Teléfono';
+            label += 'N.Valor-'+field['label']+'-TelÃ©fono';
             break;
           default:
             break;
@@ -1777,13 +1777,13 @@ export class CreateComponent implements OnInit, OnDestroy {
           name_tag = 'A.Completa - '
           break;
         case '1':
-          name_tag = 'B.Día - '
+          name_tag = 'B.DÃ­a - '
           break;
         case '2':
           name_tag = 'C.Mes - '
           break;
         case '3':
-          name_tag = 'D.Año - '
+          name_tag = 'D.AÃ±o - '
           break;
         case '4':
           name_tag = 'E.Fecha - '
@@ -1804,7 +1804,7 @@ export class CreateComponent implements OnInit, OnDestroy {
           name_tag = 'A.Completo-'
           break;
         case '1':
-          name_tag = 'B.País-'
+          name_tag = 'B.PaÃ­s-'
           break;
         case '2':
           name_tag = 'C.Dep-'
@@ -1891,7 +1891,7 @@ export class CreateComponent implements OnInit, OnDestroy {
     return line;
   }
 
-  // Guarda la posición del campo
+  // Guarda la posiciÃ³n del campo
   moveField(event, el, index){
 
     this.field_index = index;
@@ -2112,7 +2112,7 @@ export class CreateComponent implements OnInit, OnDestroy {
       }
     } else {
       this.loading = false;
-      this.toastService.showToast('warning', 'PDF', 'Debes de agregar mínimo un campo al documento');
+      this.toastService.showToast('warning', 'PDF', 'Debes de agregar mÃ­nimo un campo al documento');
     }
   }
 
@@ -2153,7 +2153,7 @@ export class FieldDialogComponent implements OnInit{
     {
       field_type: ['1', '2', '5'],
       value: 'unique',
-      label: 'Validación Única',
+      label: 'ValidaciÃ³n Ãšnica',
       field_array: true
     },
   ];
@@ -2167,18 +2167,18 @@ export class FieldDialogComponent implements OnInit{
     {
       field_type: ['1', '2', '5'],
       value: 'confirm',
-      label: 'Confirmación de Valor',
+      label: 'ConfirmaciÃ³n de Valor',
       field_array: true
     },
     // {
     //   field_type: '7',
     //   value: 'otpemail',
-    //   label: 'Validación OTP por Email'
+    //   label: 'ValidaciÃ³n OTP por Email'
     // },
     {
       field_type: '7',
       value: 'otpsms',
-      label: 'Validación OTP por Mensaje de Texto y Whatsapp'
+      label: 'ValidaciÃ³n OTP por Mensaje de Texto y Whatsapp'
     },
     {
       field_type: '9',
@@ -2203,22 +2203,22 @@ export class FieldDialogComponent implements OnInit{
     {
       field_type: '11',
       value: 'registraduria',
-      label: 'Registraduría'
+      label: 'RegistradurÃ­a'
     },
     {
       field_type: '20',
-      value: 'razón social',
-      label: 'Razón social'
+      value: 'razÃ³n social',
+      label: 'RazÃ³n social'
     },
     {
       field_type: '20',
-      value: 'clase identificación rl',
-      label: 'Clase de identificación de representante legal'
+      value: 'clase identificaciÃ³n rl',
+      label: 'Clase de identificaciÃ³n de representante legal'
     },
     {
       field_type: '20',
-      value: 'num identificación representante legal',
-      label: 'numero de identificación representante legal'
+      value: 'num identificaciÃ³n representante legal',
+      label: 'numero de identificaciÃ³n representante legal'
     },
     {
       field_type: '20',
@@ -2227,68 +2227,68 @@ export class FieldDialogComponent implements OnInit{
     },
     {
       field_type: '20',
-      value: 'numero identificación',
-      label: 'Número identificación'
+      value: 'numero identificaciÃ³n',
+      label: 'NÃºmero identificaciÃ³n'
     },
     {
       field_type: '20',
-      value: 'digito verificación',
-      label: 'Digito verificación'
+      value: 'digito verificaciÃ³n',
+      label: 'Digito verificaciÃ³n'
     },
     {
       field_type: '20',
       value: 'matricula',
-      label: 'Matrícula'
+      label: 'MatrÃ­cula'
     },
     {
       field_type: '20',
-      value: 'código camara',
-      label: 'Código cámara'
+      value: 'cÃ³digo camara',
+      label: 'CÃ³digo cÃ¡mara'
     },
     {
       field_type: '20',
       value: 'ultimo ano renovado',
-      label: 'Ultimo año renovado'
+      label: 'Ultimo aÃ±o renovado'
     },
     {
       field_type: '20',
-      value: 'fecha cancelación',
-      label: 'Fecha cancelación'
+      value: 'fecha cancelaciÃ³n',
+      label: 'Fecha cancelaciÃ³n'
     },
     {
       field_type: '20',
-      value: 'organización juridica',
-      label: 'Organización jurídica'
+      value: 'organizaciÃ³n juridica',
+      label: 'OrganizaciÃ³n jurÃ­dica'
     },
     {
       field_type: '20',
-      value: 'estado Matrícula',
-      label: 'Estado Matrícula'
+      value: 'estado MatrÃ­cula',
+      label: 'Estado MatrÃ­cula'
     },
     {
       field_type: '20',
-      value: 'Fecha actualización',
-      label: 'Fecha actualización'
+      value: 'Fecha actualizaciÃ³n',
+      label: 'Fecha actualizaciÃ³n'
     },
     {
       field_type: '22',
       value: 'phone',
-      label: 'Envio a Teléfono'
+      label: 'Envio a TelÃ©fono'
     },
     {
       field_type: '22',
       value: 'phone-email',
-      label: 'Envio a Teléfono y correo'
+      label: 'Envio a TelÃ©fono y correo'
     },
     {
       field_type: '23',
       value: 'dep',
-      label: 'País y Departamento'
+      label: 'PaÃ­s y Departamento'
     },
     {
       field_type: '23',
       value: 'dep_ciu',
-      label: 'País, Departamento y Ciudad'
+      label: 'PaÃ­s, Departamento y Ciudad'
     },
 
 
@@ -2354,12 +2354,12 @@ export class FieldDialogComponent implements OnInit{
     {
       field_type: '11',
       value: 'Identificacion',
-      label: 'Identificación'
+      label: 'IdentificaciÃ³n'
     },
     {
       field_type: '11',
       value: 'fexpedicion',
-      label: 'Fecha de expedición',
+      label: 'Fecha de expediciÃ³n',
       confirm: true
     },
     {
@@ -2503,7 +2503,7 @@ export class FieldDialogComponent implements OnInit{
         this.special = this.data.validate.special;
       }
 
-      // Validación para un solo campo.
+      // ValidaciÃ³n para un solo campo.
       // if (this.special == '') {
       //   this.data.parentComponent.form_field.forEach(field_value => {
       //     if (field_value.validate && field_value.validate.special && field_value.validate.special != '') {
@@ -2533,11 +2533,11 @@ export class FieldDialogComponent implements OnInit{
 
             this.loading = false;
           } else {
-            this.toastService.showToast('danger', 'Error!', 'Algo salió mal, verifica el archivo.');
+            this.toastService.showToast('danger', 'Error!', 'Algo saliÃ³ mal, verifica el archivo.');
             this.loading = false;
           }
         }, error => {
-          this.toastService.showToast('danger', 'Error!', 'Algo salió mal, verifica el archivo.');
+          this.toastService.showToast('danger', 'Error!', 'Algo saliÃ³ mal, verifica el archivo.');
           this.loading = false;
         });
 
@@ -2550,7 +2550,7 @@ export class FieldDialogComponent implements OnInit{
     //   this.fields[index]['answer'] = file.name;
     // } else {
     //   this.fields[index]['answer'] = '';
-    //   this.toastService.showToast('danger', '¡Error!', 'Las imágenes solo son soportadas en formato PNG.');
+    //   this.toastService.showToast('danger', 'Â¡Error!', 'Las imÃ¡genes solo son soportadas en formato PNG.');
     // }
   }
 
@@ -2905,12 +2905,12 @@ export class FieldDialogComponent implements OnInit{
 
     if (value == '7') {
       if (this.countLimit(value) > 1) {
-        this.toastService.showToast('warning', 'Campo Firma Digitalizada', '¡Solo se permite 1 campo de este tipo por tabla!');
+        this.toastService.showToast('warning', 'Campo Firma Digitalizada', 'Â¡Solo se permite 1 campo de este tipo por tabla!');
         create = false;
       }
     } else if (value == '15') {
       if (this.countLimit(value) > 1) {
-        this.toastService.showToast('warning', 'Campo Ubicación', '¡Solo se permite 1 campo de este tipo por tabla!');
+        this.toastService.showToast('warning', 'Campo UbicaciÃ³n', 'Â¡Solo se permite 1 campo de este tipo por tabla!');
         create = false;
       }
     }
@@ -3020,7 +3020,7 @@ export class FieldDialogComponent implements OnInit{
   }
 
   omitSpecialChar(e: any) {
-    if (/^[a-zA-Z0-9\s.,!¡#$%&*+=¿?_-]*$/.test(e.key)) {
+    if (/^[a-zA-Z0-9\s.,!Â¡#$%&*+=Â¿?_-]*$/.test(e.key)) {
       return true;
     } else {
       e.preventDefault();
@@ -3030,7 +3030,7 @@ export class FieldDialogComponent implements OnInit{
 
 }
 
-// Modal condfiguración adicional
+// Modal condfiguraciÃ³n adicional
 @Component({
   selector: 'ngx-modal-additional',
   templateUrl: './modal.component.html',
@@ -3080,11 +3080,11 @@ export class ModalAdditionalComponent implements OnInit {
             this.toastService.showToast('success', 'Archivo Cargado con Exito', 'Proceso de datos base iniciado.');
             this.loading = false;
           } else {
-            this.toastService.showToast('danger', 'Error!', 'Algo salió mal, verifica el archivo.');
+            this.toastService.showToast('danger', 'Error!', 'Algo saliÃ³ mal, verifica el archivo.');
             this.loading = false;
           }
         }, error => {
-          this.toastService.showToast('danger', 'Error!', 'Algo salió mal, verifica el archivo.');
+          this.toastService.showToast('danger', 'Error!', 'Algo saliÃ³ mal, verifica el archivo.');
           this.loading = false;
         });
 

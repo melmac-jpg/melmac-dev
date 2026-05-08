@@ -7,12 +7,11 @@ import { NbDialogRef, NbDialogService, NbMenuService } from '@nebular/theme';
 
 import { OnChanges, SimpleChanges } from "@angular/core";
 import { FormControl } from "@angular/forms";
-import { DefaultFilter } from "ng2-smart-table";
+import { DefaultFilter } from "angular2-smart-table";
 import { HttpClient } from '@angular/common/http';
 import { BASE_URL } from '../../services/site.service';
 import { CustomDataSource } from '../../usable/custom.dataSource';
 import { debounceTime, distinctUntilChanged, filter, map } from "rxjs/operators";
-import { ViewCell } from 'ng2-smart-table';
 import { SharedService } from './shared.service';
 import { EnrollService } from '../../services/enroll.service';
 import { SwitchService } from '../../services/switch.service';
@@ -25,7 +24,7 @@ import { NgbCarouselConfig } from '@ng-bootstrap/ng-bootstrap';
     <nb-icon icon="more-vertical-outline"></nb-icon>
   </button>`,
 })
-export class CustomActionRenderComponent implements ViewCell, OnInit, OnDestroy {
+export class CustomActionRenderComponent implements OnInit, OnDestroy {
 
   option = 0;
   renderValue: string;
@@ -166,6 +165,7 @@ export class CustomActionRenderComponent implements ViewCell, OnInit, OnDestroy 
 
 export class CustomInputTextFilterComponentAnswer extends DefaultFilter implements OnInit, OnChanges {
   inputControl = new FormControl();
+  delay: number;
 
   constructor() {
     super();
@@ -209,6 +209,7 @@ export class CustomInputTextFilterComponentAnswer extends DefaultFilter implemen
 })
 export class CustomInputDateFilterComponentAnswer extends DefaultFilter implements OnInit, OnChanges {
   inputControl = new FormControl();
+  delay: number;
   inputTextControl = new FormControl();
   change_value = true;
   value = '';
@@ -405,7 +406,7 @@ export class AnswerComponent implements OnInit, OnDestroy {
           if ((''+cell).trim() != ''){
             return cell;
           } else {
-            return 'Usuario Público';
+            return 'Usuario PÃºblico';
           }
         }
       },
@@ -428,7 +429,7 @@ export class AnswerComponent implements OnInit, OnDestroy {
         }
       },
       creation_date: {
-        title: 'Fecha de Envío',
+        title: 'Fecha de EnvÃ­o',
         valuePrepareFunction: function(cell, row) {
           let date = new Date(cell);
           let text = date.toLocaleString("es-CO", {hour12: false});
@@ -452,7 +453,7 @@ export class AnswerComponent implements OnInit, OnDestroy {
             if (cell == 1)
               return 'Web';
             else if (cell == 2)
-              return 'Móvil';
+              return 'MÃ³vil';
           }
           return 'N/A'
         },
@@ -462,13 +463,13 @@ export class AnswerComponent implements OnInit, OnDestroy {
             selectText: 'Origen',
             list: [
               {value: 1, title: 'Web'},
-              {value: 2, title: 'Móvil'},
+              {value: 2, title: 'MÃ³vil'},
             ],
           },
         }
       },
       online: {
-        title: 'Tipo de Conexión',
+        title: 'Tipo de ConexiÃ³n',
         valuePrepareFunction: function(cell, row) {
           if (cell != undefined){
             if (cell)
@@ -481,7 +482,7 @@ export class AnswerComponent implements OnInit, OnDestroy {
         filter: {
           type: 'list',
           config: {
-            selectText: 'Seleccione una opción',
+            selectText: 'Seleccione una opciÃ³n',
             list: [
               {value: true, title: 'Online'},
               {value: false, title: 'Offline'},
@@ -534,7 +535,7 @@ export class AnswerComponent implements OnInit, OnDestroy {
   name_pdf = '';
   params_route = "";
 
-  // País - Departamento/Estado - Ciudad
+  // PaÃ­s - Departamento/Estado - Ciudad
   public country: any;
 
   constructor(
@@ -578,7 +579,7 @@ export class AnswerComponent implements OnInit, OnDestroy {
 
     
     this.activatedRoute.queryParams.subscribe(queryParams => {
-      console.log("parametros recibidos", queryParams['param1']); // Captura parámetros adicionales
+      console.log("parametros recibidos", queryParams['param1']); // Captura parÃ¡metros adicionales
       this.params_route = queryParams['param1'];
     });
   }
@@ -711,7 +712,7 @@ export class AnswerComponent implements OnInit, OnDestroy {
         this.toastService.showToast('success', 'Exitoso', 'Enviando Soporte.');
         this.loading = false
       },error => {
-        this.toastService.showToast('danger', 'Error', 'Ha ocurrido un error, intenta más tarde.');
+        this.toastService.showToast('danger', 'Error', 'Ha ocurrido un error, intenta mÃ¡s tarde.');
         this.loading = false
       }
     );
@@ -743,7 +744,7 @@ export class AnswerComponent implements OnInit, OnDestroy {
           }
         } else if (event.action == 'edit') {
           if (event.data.public) {
-            this.toastService.showToast('warning', 'Editar', 'No puede editar esta respuesta pública.');
+            this.toastService.showToast('warning', 'Editar', 'No puede editar esta respuesta pÃºblica.');
           } else {
             this.router.navigate(['/pages/form/answer/update/consecutive/' + event.data.id_form + '/' + event.data.id, {}]);
           }
@@ -760,7 +761,7 @@ export class AnswerComponent implements OnInit, OnDestroy {
         } else if (event.action == 'edit') {
           // Aqui
           if (event.data.public) {
-            this.toastService.showToast('warning', 'Editar', 'No puede editar esta respuesta pública.');
+            this.toastService.showToast('warning', 'Editar', 'No puede editar esta respuesta pÃºblica.');
           } else {
             if (event.data.digital) {
               this.router.navigate(['/pages/form/answer/update/digital/' + event.data.id_form + '/' + event.data.id, {}]);
@@ -838,7 +839,7 @@ export class AnswerComponent implements OnInit, OnDestroy {
               this.view_option = 0;
             }
           }, error => {
-            let desc_error = 'No tienes permiso para realizar esta acción.';
+            let desc_error = 'No tienes permiso para realizar esta acciÃ³n.';
             if (error.error['message']) {
               desc_error += ' ' + error.error['message'];
             }
@@ -972,7 +973,7 @@ export class AnswerComponent implements OnInit, OnDestroy {
         }
       );
     } else if (this.row_data_select.type == 2) {
-      // Inscripción
+      // InscripciÃ³n
       this.enrollService.get_detail(this.row_data_select.id).subscribe(
         response => {
           if (response['status']){
@@ -1124,12 +1125,12 @@ export class AnswerComponent implements OnInit, OnDestroy {
 
   getIdentification(answer) {
     let IDENTIFICATION = {
-      1: 'Cédula de ciudadanía',
+      1: 'CÃ©dula de ciudadanÃ­a',
       2: 'Tarjeta de identidad',
-      3: 'Cédula de extranjería',
+      3: 'CÃ©dula de extranjerÃ­a',
       4: 'Pasaporte',
       5: 'Permiso de permanencia',
-      6: 'Permiso por protección temporal'
+      6: 'Permiso por protecciÃ³n temporal'
     }
     let response = '';
 
@@ -1149,7 +1150,7 @@ export class AnswerComponent implements OnInit, OnDestroy {
 
     if (answer != '') {
       let answer_data = JSON.parse(answer.replace(/'/g, '"'));
-      // País
+      // PaÃ­s
       if (answer_data[0] && answer_data[0] != '') {
         let position_p = this.country.map(function(e) { return e.value; }).indexOf(answer_data[0]);
         if (position_p != -1) {

@@ -143,7 +143,7 @@ def get_pdf(request, pk):
             profile_image_values = Profile_Image.objects.filter(profile=profile_val)
             files = []
             for profile_image_val in profile_image_values:
-                image_base64 = image_to_base64(settings.MEDIA_ROOT + '/' + str(profile_image_val.image))
+                image_base64 = image_to_base64(str(profile_image_val.image))
                 files.append({'url':settings.URL + 'media/' + str(profile_image_val.image),
                               'image': image_base64})
 

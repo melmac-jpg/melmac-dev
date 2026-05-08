@@ -1,9 +1,9 @@
 import { Component, OnInit, Input,OnDestroy } from '@angular/core';
-import { LocalDataSource } from 'ng2-smart-table';
+import { LocalDataSource } from 'angular2-smart-table';
 import { ActivatedRoute, Router } from '@angular/router';
 import { VisitsService } from '../../../services/visits.service';
 import { DatePipe } from '@angular/common';
-import { ViewCell } from 'ng2-smart-table';
+
 import { SharedService } from '../../answer/shared.service';
 import { NbMenuService } from '@nebular/theme';
 import { filter, map } from "rxjs/operators";
@@ -14,7 +14,7 @@ import { filter, map } from "rxjs/operators";
     <nb-icon icon="more-vertical-outline"></nb-icon>
   </button>`,
 })
-export class CustomActionRenderComponent implements ViewCell, OnInit, OnDestroy {
+export class CustomActionRenderComponent implements OnInit, OnDestroy {
 
   inactive = false;
   renderValue: string;
@@ -45,7 +45,7 @@ export class CustomActionRenderComponent implements ViewCell, OnInit, OnDestroy 
     this.items = [
       {
         icon: 'clipboard',
-        title: 'Ver información y soportes',
+        title: 'Ver informaciÃ³n y soportes',
       }
     ]
 
@@ -57,7 +57,7 @@ export class CustomActionRenderComponent implements ViewCell, OnInit, OnDestroy 
     ).subscribe(
       title => {
 
-          if (title == "Ver información y soportes") {
+          if (title == "Ver informaciÃ³n y soportes") {
             if(this.rowData.id != ''){
               window.open('/pages/visits/ticket/detail/' + this.rowData.id, '_blank');
             }else{
@@ -155,18 +155,18 @@ export class TableComponent implements OnInit {
         type: 'string',
       },
       description: {
-        title: 'Descripción',
+        title: 'DescripciÃ³n',
         type: 'string',
       },
       creation_date: {
-        title: 'Fecha de creación',
+        title: 'Fecha de creaciÃ³n',
         type: 'string',
         valuePrepareFunction: (value) => {
           return new DatePipe('en-EN').transform(value, 'yyyy-MM-dd HH:mm:ss');
         },
       },
       initial_date: {
-        title: 'Fecha de programación',
+        title: 'Fecha de programaciÃ³n',
         type: 'string',
       },
       initial_hour: {
@@ -174,7 +174,7 @@ export class TableComponent implements OnInit {
         type: 'string',
       },
       finish_hour: {
-        title: 'Hora finalización',
+        title: 'Hora finalizaciÃ³n',
         type: 'string',
       },
       subproject__name: {

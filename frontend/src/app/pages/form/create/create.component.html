@@ -1,4 +1,4 @@
-<div class="row">
+﻿<div class="row">
     <div class="col-12">
         <nb-card>
             <nb-card-body>
@@ -28,7 +28,7 @@
     <div class="col-12" *ngIf="create_process">
         <nb-card>
             <nb-card-header>
-                {{ title_component }} <label *ngIf="version!=null"><b> - Versión Actual #{{ version }}</b></label>
+                {{ title_component }} <label *ngIf="version!=null"><b> - VersiÃ³n Actual #{{ version }}</b></label>
             </nb-card-header>
             <nb-card-body [hidden]="!process_digital_ia">
               <div class="col-12 col-md-6 offset-md-3" [nbSpinner]="loading" nbSpinnerStatus="primary">
@@ -38,10 +38,10 @@
                     <h1>IA</h1>
                   </div>
                   <div style="width: 100%; padding: 10px;">
-                    Se activo la deneración automática del documento por medio de IA
+                    Se activo la deneraciÃ³n automÃ¡tica del documento por medio de IA
                   </div>
                   <div style="width: 100%; padding: 10px; font-weight: 100;">
-                    <label for="">¡Este proceso puede tardar un tiempo, puedes esperar o volver luego y revisar tu documento!</label>
+                    <label for="">Â¡Este proceso puede tardar un tiempo, puedes esperar o volver luego y revisar tu documento!</label>
                   </div>
                 </div>
               </div>
@@ -49,14 +49,14 @@
             <nb-card-body [hidden]="process_digital_ia">
                 <form [formGroup]="createForm" (ngSubmit)="onFirstSubmit(next_first)" class="step-container">
                     <p class="lorem">
-                        Nombre, descripción y/o archivo PDF para la creación del documento.
+                        Nombre, descripciÃ³n y/o archivo PDF para la creaciÃ³n del documento.
                     </p>
                     <div class="content-data">
-                        <input type="text" placeholder="Título del documento" class="form-control" formControlName="name"
+                        <input type="text" placeholder="TÃ­tulo del documento" class="form-control" formControlName="name"
                             fullWidth maxlength="100"
                             [ngClass]="{'form-control-danger': createForm.invalid && (createForm.dirty || createForm.touched)}">
 
-                        <textarea rows="3" placeholder="Descripción general del documento" class="form-control"
+                        <textarea rows="3" placeholder="DescripciÃ³n general del documento" class="form-control"
                             formControlName="description" fullWidth maxlength="1000"
                             style="resize: none;" required>
                         </textarea>
@@ -131,7 +131,7 @@
                                 </div>
                                 <div [hidden]="id" class="col-4 col-md-6">
                                   <div [class]="'IA-select ' + (digital ? 'IA-select-digital ' : '') + (digital && digital_ia ? 'IA-select-check' : '')" (click)="toggleIA()"
-                                    nbTooltip="Generación automática del documento por medio de IA" nbTooltipStatus="primary">
+                                    nbTooltip="GeneraciÃ³n automÃ¡tica del documento por medio de IA" nbTooltipStatus="primary">
                                     <div [disabled]="!digital" outline status="primary" class="upload-btn">
                                       IA
                                     </div>
@@ -162,7 +162,7 @@
 <ng-template #template>
     <nb-card style="width: 430px;" class="margin-bottom-0">
         <nb-card-header>
-            Previsualización
+            PrevisualizaciÃ³n
         </nb-card-header>
         <nb-card-body>
             <div [style]="'background: ' + template_color">
@@ -238,9 +238,9 @@
                                 Arrastrar y soltar
                             </div>
                             <div class="form-field-box" *ngFor="let field of form_field ; let i=index;"
-                              [hidden]="field.field_type == 21 || field.field_type == 11 && field.label=='Número de documento a validar biometricamente'"
+                              [hidden]="field.field_type == 21 || field.field_type == 11 && field.label=='NÃºmero de documento a validar biometricamente'"
                               cdkDrag [cdkDragDisabled]="param_visit && i <= 2">
-                                <div *ngIf="field.field_type != 21 && !(field.field_type == 11 && field.label=='Número de documento a validar biometricamente')" style="width: 100%;">
+                                <div *ngIf="field.field_type != 21 && !(field.field_type == 11 && field.label=='NÃºmero de documento a validar biometricamente')" style="width: 100%;">
                                     <label nbTooltip="{{ nameField(field.field_type) }}" nbTooltipStatus="primary" *ngIf="field.field_type != 14" for="inputField-{{ i }}" class="label name-field">{{ i + 1 }} - {{ field.label }}
                                     <span *ngIf="field.required">*</span></label>
                                     <button *ngIf="!field.obligatory_visit" nbTooltip="Eliminar" nbTooltipStatus="danger" (click)="onDeleteField(i)" size="small" style="float: right;" nbButton ghost status="danger"><nb-icon icon="trash-outline"></nb-icon>
@@ -300,17 +300,17 @@
                                     autocomplete="off" nbInput fullWidth
                                     id="inputField-{{ i }}"
                                     [type]="typeField(field.field_type)" />
-                                  <p class="info-desc" style="font-size: 15px;margin-bottom: 0px;line-height: 35px;" *ngFor="let option1 of field.valuesDocuments"> ✓ {{ option1.label }}<br>
+                                  <p class="info-desc" style="font-size: 15px;margin-bottom: 0px;line-height: 35px;" *ngFor="let option1 of field.valuesDocuments"> âœ“ {{ option1.label }}<br>
                                     <nb-checkbox style="margin-right:15px;margin-left: 20px;" class="{{ option1.label }}" atributo="{{ option.label }}" *ngFor="let option of field.optionDocuments" checked>
                                       {{ option.label }}</nb-checkbox>
                                   </p>
 
                                 </div>
-                                <!-- Información -->
+                                <!-- InformaciÃ³n -->
                                 <div style="width: 100%;">
                                     <p class="info-desc" *ngIf="field.field_type == 14"> {{ field.description }} </p>
                                 </div>
-                                <!-- Ubicación -->
+                                <!-- UbicaciÃ³n -->
                                 <div *ngIf="field.field_type == 15" style="margin-top: 5px; padding-right: 5px;">
                                     <div style="width: 50%; float: left;">
                                         <label class="label" for="input-lat-{{ i }}">Latitud</label>
@@ -325,7 +325,7 @@
                                     <button type="button" nbButton style="margin-top: 3px;"
                                         [status]="basic" class="upload-btn"
                                         shape="rectangle" size="tiny" outline>
-                                        Obtener Ubicación
+                                        Obtener UbicaciÃ³n
                                     </button>
                                 </div>
                                 <!-- Tabla -->
@@ -361,7 +361,7 @@
                                                         <nb-checkbox style="margin-bottom: 5px;" *ngFor="let option of f.values" [value]="option.label">
                                                             {{ option.label }}</nb-checkbox>
                                                     </div>
-                                                    <!-- Ubicación -->
+                                                    <!-- UbicaciÃ³n -->
                                                     <div *ngIf="f.field_type == '15'" style="margin-top: 5px; padding-right: 5px;">
                                                         <div style="width: 50%; float: left;">
                                                             <label class="label">Latitud</label>
@@ -376,7 +376,7 @@
                                                         <button type="button" nbButton style="margin-top: 3px;"
                                                             [status]="basic" class="upload-btn"
                                                             shape="rectangle" size="tiny" outline>
-                                                            Obtener Ubicación
+                                                            Obtener UbicaciÃ³n
                                                         </button>
                                                     </div>
                                                 </td>
@@ -404,7 +404,7 @@
                                     type="number"
                                     id="inputField-{{ i }}"
                                     [type]="typeField(field.field_type)"/>
-                                    <p class="info-desc" style="font-size: 15px;margin-bottom: 0px;line-height: 35px;" *ngFor="let option1 of field.valuesNit"> ✓ {{ option1.label }}</p>
+                                    <p class="info-desc" style="font-size: 15px;margin-bottom: 0px;line-height: 35px;" *ngFor="let option1 of field.valuesNit"> âœ“ {{ option1.label }}</p>
                                     </div>
                                 </div>
                                 <!-- OTP -->
@@ -415,13 +415,13 @@
                                         Validar
                                     </button>
                                 </div>
-                                <!-- País -->
+                                <!-- PaÃ­s -->
                                 <div *ngIf="field.field_type == 23" style="margin-top: 5px; padding-right: 5px;">
                                   <div class="row">
                                     <div class="col-12 col-md-4">
-                                      <label class="label" for="input-pa-{{ i }}">País</label>
+                                      <label class="label" for="input-pa-{{ i }}">PaÃ­s</label>
                                       <input id="input-pa-{{ i }}" type="text" autocomplete="off"
-                                          nbInput fullWidth placeholder="País" disabled>
+                                          nbInput fullWidth placeholder="PaÃ­s" disabled>
                                     </div>
 
                                     <div class="col-12 col-md-4" *ngIf="['dep', 'dep_ciu'].includes(field.validate.advanced)">
@@ -548,13 +548,13 @@
         <nb-card>
             <nb-card-body>
                 <p class="lorem">
-                    Selecciona que campos se pueden llenar automáticamente en cada documento de acuerdo a los datos que anteceden.
+                    Selecciona que campos se pueden llenar automÃ¡ticamente en cada documento de acuerdo a los datos que anteceden.
                 </p>
                 <div class="col-xxl-12">
                     <div class="row">
                         <div class="col-12 col-md-6">
                             <p class="lorem">
-                                Escoge el documento y el campo que desees que se llene automáticamente.
+                                Escoge el documento y el campo que desees que se llene automÃ¡ticamente.
                             </p>
                             <nb-select [(ngModel)]="form_set" name="form_set"
                                 (ngModelChange)="onSelectFormSet()" class="select-form mb-15"
@@ -578,7 +578,7 @@
                             </p>
                             <nb-select [(ngModel)]="form_get" name="form_get"
                                 (ngModelChange)="onSelectFormGet()" class="select-form mb-15"
-                                placeholder="Seleccionar Sección">
+                                placeholder="Seleccionar SecciÃ³n">
                                 <nb-option *ngFor="let form of list_form_get" [value]="form.id">{{ form.name }}
                                 </nb-option>
                             </nb-select>
@@ -596,7 +596,7 @@
                 </div>
                 <div class="col-12 mt-15 mb-15">
                     <p class="lorem">
-                        Visualización y edición de los ajustes generados en los campos a llenar automáticamente.
+                        VisualizaciÃ³n y ediciÃ³n de los ajustes generados en los campos a llenar automÃ¡ticamente.
                     </p>
                     <nb-accordion multi>
                         <nb-accordion-item *ngFor="let form of field_consecutive; let i=index;" [disabled]="i==0" [expanded]="i!=0">
@@ -604,7 +604,7 @@
                                 {{ i + 1 }} - {{ form.name }}
                             </nb-accordion-item-header>
                             <nb-accordion-item-body>
-                                <ng2-smart-table [settings]="settings_field" [source]="form.fields"></ng2-smart-table>
+                                <angular2-smart-table [settings]="settings_field" [source]="form.fields"></angular2-smart-table>
                             </nb-accordion-item-body>
                         </nb-accordion-item>
                     </nb-accordion>
@@ -640,11 +640,11 @@
                     <nb-accordion-item-body>
                         <nb-select [ngModel]="page" (ngModelChange)="pageChange($event)"
                             name="page" class="select-form"
-                            placeholder="Seleccionar página"
+                            placeholder="Seleccionar pÃ¡gina"
                             size="tiny"
                             [selected]="page">
                             <nb-option [value]="i + 1" *ngFor="let item of [].constructor(pages_count); let i = index">
-                                Página {{ i + 1 }}
+                                PÃ¡gina {{ i + 1 }}
                             </nb-option>
                         </nb-select>
                     </nb-accordion-item-body>
@@ -662,7 +662,7 @@
                           [ngModel]="field"
                           (ngModelChange)="fieldChange($event)"
                           name="field">
-                          <nb-radio [hidden]="field['field_type']=='8' || field['field_type']=='14' || (field['label'] == 'Número de documento a validar biometricamente')"
+                          <nb-radio [hidden]="field['field_type']=='8' || field['field_type']=='14' || (field['label'] == 'NÃºmero de documento a validar biometricamente')"
                             *ngFor="let field of form['fields']; let i=index;"
                               [value]="field" [class]="mouseClass(1, field.field)">
                               {{ getKeyField(field) }}. {{ field.label }}
@@ -674,7 +674,7 @@
                     <div>
                       <label style="display: flex; width: 100%; justify-content: space-between; align-items: center;">
                         <b>Informativo</b>
-                        <a nbTooltip="Configuración Adicional" nbTooltipStatus="info"
+                        <a nbTooltip="ConfiguraciÃ³n Adicional" nbTooltipStatus="info"
                             nbTooltipPlacement="top"
                             style="margin-left: 4px; float: right;">
                             <button
@@ -749,11 +749,11 @@
                             (ngModelChange)="sizeChange($event)"
                             name="size"
                             style="margin-top: 4px;"
-                            nbTooltip="Tamaño de fuente"
+                            nbTooltip="TamaÃ±o de fuente"
                             type="number" min="7" max="20"
                             nbInput fieldSize="tiny"
                             [disabled]="((field['field_type'] == '10' || field['field_type'] == '18' || field['field_type']=='22') && option == 0) || (field['field_type']=='7' || field['field_type']=='9' || column_type && column_type == '7')"
-                            placeholder="Tamaño">
+                            placeholder="TamaÃ±o">
                         <br>
                         <nb-button-group multiple size="tiny" [disabled]="((field['field_type'] == '10' || field['field_type'] == '18' || field['field_type']=='22') && option == 0) || (field['field_type']=='7' || field['field_type']=='9' || column_type && column_type == '7')" style="margin-top: 4px; margin-right: 4px;">
                             <button nbButtonToggle nbTooltip="Negrita" nbTooltipStatus="primary" (click)="boldChange()" [pressed]="bold">N</button>
@@ -798,9 +798,9 @@
                         <div *ngIf="field.length != 0 && field['field_type'] == '4'">
                             <nb-button-group class="option-field-select" status="info" size="tiny" (valueChange)="dateChange($event)" style="margin-top: 4px; margin-right: 4px;">
                                 <button nbButtonToggle nbTooltip="A - Fecha - Completa" value="0" nbTooltipStatus="info" [pressed]="0 == option" nbTooltipPlacement="bottom">A-Completa</button>
-                                <button nbButtonToggle nbTooltip="B - Fecha - Día" value="1" nbTooltipStatus="info" [pressed]="1 == option" nbTooltipPlacement="bottom">B-Día</button>
+                                <button nbButtonToggle nbTooltip="B - Fecha - DÃ­a" value="1" nbTooltipStatus="info" [pressed]="1 == option" nbTooltipPlacement="bottom">B-DÃ­a</button>
                                 <button nbButtonToggle nbTooltip="C - Fecha - Mes" value="2" nbTooltipStatus="info" [pressed]="2 == option" nbTooltipPlacement="bottom">C-Mes</button>
-                                <button nbButtonToggle nbTooltip="D - Fecha - Año" value="3" nbTooltipStatus="info" [pressed]="3 == option" nbTooltipPlacement="bottom">D-Año</button>
+                                <button nbButtonToggle nbTooltip="D - Fecha - AÃ±o" value="3" nbTooltipStatus="info" [pressed]="3 == option" nbTooltipPlacement="bottom">D-AÃ±o</button>
                                 <button *ngIf="[1,2].includes(field['answer_value'])" nbButtonToggle nbTooltip="E - Fecha - Solo Fecha" value="4" nbTooltipStatus="info" [pressed]="4 == option" nbTooltipPlacement="bottom">E-Fecha</button>
                                 <button *ngIf="[1,2].includes(field['answer_value'])" nbButtonToggle nbTooltip="F - Fecha - Solo Tiempo" value="5" nbTooltipStatus="info" [pressed]="5 == option" nbTooltipPlacement="bottom">F-Tiempo</button>
                             </nb-button-group>
@@ -817,7 +817,7 @@
                                 (valueChange)="optionValueChange($event)"
                                 [disabled]="option==0" status="info" size="tiny">
                                 <button *ngFor="let opt of field['data']['values']; let i=index;"
-                                    nbButtonToggle [nbTooltip]="getKeyLetter(i) + ' - Opción - ' + opt.label"
+                                    nbButtonToggle [nbTooltip]="getKeyLetter(i) + ' - OpciÃ³n - ' + opt.label"
                                     [value]="opt.value"
                                     [pressed]="opt.value == option_value"
                                     nbTooltipStatus="info" nbTooltipPlacement="bottom">
@@ -842,7 +842,7 @@
                                 (valueChange)="signIdentificationOptionValueChange($event)"
                                 [disabled]="option_value==0" status="info" size="tiny">
                                 <button *ngFor="let opt of type_identification; let i=index;"
-                                    nbButtonToggle [nbTooltip]="opt.key + ' - Opción - ' + opt.name"
+                                    nbButtonToggle [nbTooltip]="opt.key + ' - OpciÃ³n - ' + opt.name"
                                     [value]="opt.id"
                                     [pressed]="opt.id == row_field"
                                     nbTooltipStatus="info" nbTooltipPlacement="bottom">
@@ -888,7 +888,7 @@
                                     (valueChange)="optionValueChange($event)"
                                     [disabled]="option==0" status="info" size="tiny">
                                     <button *ngFor="let opt of column_options; let i=index;"
-                                        nbButtonToggle [nbTooltip]="'Opción - ' + opt.label"
+                                        nbButtonToggle [nbTooltip]="'OpciÃ³n - ' + opt.label"
                                         [value]="opt.value"
                                         [pressed]="opt.value == option_value"
                                         nbTooltipStatus="info" nbTooltipPlacement="bottom">
@@ -904,7 +904,7 @@
                               <button nbButtonToggle nbTooltip="Mostrar - Valor" value="1" nbTooltipStatus="info" [pressed]="1 == option" nbTooltipPlacement="bottom">Valor</button>
                           </nb-button-group>
                         </div>
-                        <!-- Firma con Cédula / Biofacial -->
+                        <!-- Firma con CÃ©dula / Biofacial -->
                         <div *ngIf="field.length != 0 && (field['field_type'] == '10' || field['field_type'] == '18')">
                             <nb-button-group class="option-field-select" status="info" size="tiny" (valueChange)="signIdentificationChange($event)" style="margin-top: 4px; margin-right: 4px;">
                                 <button nbButtonToggle nbTooltip="A - Comprobante QR" value="0" nbTooltipStatus="info" [pressed]="0 == option" nbTooltipPlacement="bottom">A-Comp. QR</button>
@@ -914,13 +914,13 @@
                                 <button nbButtonToggle nbTooltip="E - Segundo Apellido" value="4" nbTooltipStatus="info" [pressed]="4 == option" nbTooltipPlacement="bottom">E-2do. Ap.</button>
                                 <button nbButtonToggle nbTooltip="F - Nombre Completo" value="5" nbTooltipStatus="info" [pressed]="5 == option" nbTooltipPlacement="bottom">F-Nom. Comp</button>
                                 <button nbButtonToggle nbTooltip="G - Tipo de Documento" value="6" nbTooltipStatus="info" [pressed]="6 == option" nbTooltipPlacement="bottom">G-Tipo Doc.</button>
-                                <button nbButtonToggle nbTooltip="H - Número de Identificación" value="7" nbTooltipStatus="info" [pressed]="7 == option" nbTooltipPlacement="bottom">H-Núm. ID.</button>
+                                <button nbButtonToggle nbTooltip="H - NÃºmero de IdentificaciÃ³n" value="7" nbTooltipStatus="info" [pressed]="7 == option" nbTooltipPlacement="bottom">H-NÃºm. ID.</button>
                                 <button nbButtonToggle nbTooltip="I - Estado de Vida" value="8" nbTooltipStatus="info" [pressed]="8 == option" nbTooltipPlacement="bottom">I-Est. Vida</button>
-                                <button nbButtonToggle nbTooltip="J - Fecha de Expedición" value="9" nbTooltipStatus="info" [pressed]="9 == option" nbTooltipPlacement="bottom">J-Fec. Exp.</button>
+                                <button nbButtonToggle nbTooltip="J - Fecha de ExpediciÃ³n" value="9" nbTooltipStatus="info" [pressed]="9 == option" nbTooltipPlacement="bottom">J-Fec. Exp.</button>
                                 <button nbButtonToggle nbTooltip="K - Fecha de Nacimiento" value="12" nbTooltipStatus="info" [pressed]="12 == option" nbTooltipPlacement="bottom">K-Fec. Nac.</button>
                                 <button nbButtonToggle nbTooltip="L - Edad" value="13" nbTooltipStatus="info" [pressed]="13 == option" nbTooltipPlacement="bottom">L-Edad</button>
-                                <button nbButtonToggle nbTooltip="M - Correo Electrónico" value="10" nbTooltipStatus="info" [pressed]="10 == option" nbTooltipPlacement="bottom">M-Correo</button>
-                                <button nbButtonToggle nbTooltip="N - Teléfono" value="11" nbTooltipStatus="info" [pressed]="11 == option" nbTooltipPlacement="bottom">N-Teléfono</button>
+                                <button nbButtonToggle nbTooltip="M - Correo ElectrÃ³nico" value="10" nbTooltipStatus="info" [pressed]="10 == option" nbTooltipPlacement="bottom">M-Correo</button>
+                                <button nbButtonToggle nbTooltip="N - TelÃ©fono" value="11" nbTooltipStatus="info" [pressed]="11 == option" nbTooltipPlacement="bottom">N-TelÃ©fono</button>
                             </nb-button-group>
                             <!-- Seleccionable -->
                             <div [hidden]="!(option == 6)">
@@ -933,7 +933,7 @@
                                   (valueChange)="signIdentificationOptionValueChange($event)"
                                   [disabled]="option_value==0" status="info" size="tiny">
                                   <button *ngFor="let opt of data_identifications; let i=index;"
-                                      nbButtonToggle [nbTooltip]="opt.key + ' - Opción - ' + opt.label"
+                                      nbButtonToggle [nbTooltip]="opt.key + ' - OpciÃ³n - ' + opt.label"
                                       [value]="opt.value"
                                       [pressed]="opt.value == row_field"
                                       nbTooltipStatus="info" nbTooltipPlacement="bottom">
@@ -948,12 +948,12 @@
                                 (ngModelChange)="sizeSignChange($event, field['field_type'])"
                                 name="size_image_x"
                                 style="margin-top: 4px;"
-                                nbTooltip="Tamaño Firma"
+                                nbTooltip="TamaÃ±o Firma"
                                 type="number" min="50" max="400"
                                 nbInput fieldSize="tiny"
-                                placeholder="Tamaño Firma">
+                                placeholder="TamaÃ±o Firma">
                         </div>
-                        <!-- Tamaño de espacio y interlineado -->
+                        <!-- TamaÃ±o de espacio y interlineado -->
                         <div style="padding-top: 4px;" *ngIf="(field['field_type']=='1' || field['field_type']=='2' || field['field_type']=='5' || field['field_type']=='6') || (column_type && column_type == '1' || column_type == '2' || column_type == '5' || column_type == '6')">
                           <nb-checkbox nbTooltip="Salto de Linea" [(ngModel)]="line_check" (checkedChange)="toggleLine($event)">
                             <nb-icon style="margin-left: 15px; cursor: pointer;" icon="menu-2-outline"></nb-icon>
@@ -962,10 +962,10 @@
                           <input *ngIf="line_check" [ngModel]="size_image_x"
                               (ngModelChange)="sizeSignChange($event, field['field_type'])"
                               name="size_image_x"
-                              nbTooltip="Tamaño Espacio"
+                              nbTooltip="TamaÃ±o Espacio"
                               type="number" min="50" max="400"
                               nbInput fieldSize="tiny"
-                              placeholder="Tamaño Espacio">
+                              placeholder="TamaÃ±o Espacio">
                           <input *ngIf="line_check" [ngModel]="line_height"
                               (ngModelChange)="lineHeightChange($event)"
                               name="line_height"
@@ -973,13 +973,13 @@
                               nbTooltip="Interlineado"
                               type="number" min="10" max="25"
                               nbInput fieldSize="tiny"
-                              placeholder="Tamaño">
+                              placeholder="TamaÃ±o">
                         </div>
-                        <!-- País -->
+                        <!-- PaÃ­s -->
                         <div *ngIf="field.length != 0 && field['field_type'] == '23'">
                           <nb-button-group class="option-field-select" status="info" size="tiny" (valueChange)="countryChange($event)" style="margin-top: 4px; margin-right: 4px;">
                               <button nbButtonToggle nbTooltip="Valor - Todo" value="0" nbTooltipStatus="info" [pressed]="0 == option" nbTooltipPlacement="bottom">Completa</button>
-                              <button nbButtonToggle nbTooltip="Valor - País" value="1" nbTooltipStatus="info" [pressed]="1 == option" nbTooltipPlacement="bottom">País</button>
+                              <button nbButtonToggle nbTooltip="Valor - PaÃ­s" value="1" nbTooltipStatus="info" [pressed]="1 == option" nbTooltipPlacement="bottom">PaÃ­s</button>
                               <button nbButtonToggle nbTooltip="Valor - Departamento" value="2" nbTooltipStatus="info" [pressed]="2 == option" nbTooltipPlacement="bottom">Departamento</button>
                               <button nbButtonToggle nbTooltip="Valor - Ciudad" value="3" nbTooltipStatus="info" [pressed]="3 == option" nbTooltipPlacement="bottom">Ciudad</button>
                               <!-- <button *ngIf="field['validate'] && field['validate']['advanced'] != undefined && ['dep_ciu'].includes(field['validate']['advanced'])" nbButtonToggle nbTooltip="Valor - Ciudad" value="3" nbTooltipStatus="info" [pressed]="3 == option" nbTooltipPlacement="bottom">Ciudad</button> -->
@@ -1000,7 +1000,7 @@
                             </button>
                           </nb-button-group>
                         </div>
-                        <!-- Configuración Adicional -->
+                        <!-- ConfiguraciÃ³n Adicional -->
                         <div *ngIf="field.length != 0 && field['field_type'] == '1000'">
                           <nb-button-group class="option-field-select"
                               *ngIf="columns_additional.length != 0"

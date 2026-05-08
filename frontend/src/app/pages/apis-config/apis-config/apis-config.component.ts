@@ -1,5 +1,5 @@
-import { Component, OnInit } from '@angular/core';
-import { LocalDataSource } from 'ng2-smart-table';
+﻿import { Component, OnInit } from '@angular/core';
+import { LocalDataSource } from 'angular2-smart-table';
 import { ApisConfigService } from '../../../services/apis-config.service';
 import { ToastService } from '../../../usable/toast.service';
 import { EnterpriseService } from '../../../services/enterprise.service';
@@ -22,7 +22,7 @@ export class ApisConfigComponent implements OnInit {
   ];
   service_list = [
     { value: 1, title: 'Firma Biofacial' },
-    { value: 2, title: 'Firma Cédula' },
+    { value: 2, title: 'Firma CÃ©dula' },
     { value: 3, title: 'Firma OTP' },
     { value: 4, title: 'Firma Manuscrita' },
   ]
@@ -107,7 +107,7 @@ export class ApisConfigComponent implements OnInit {
         },
       },
       description: {
-        title: 'Descripción',
+        title: 'DescripciÃ³n',
         type: 'string',
         filter: false
       }

@@ -576,7 +576,7 @@ def create_share_document(request):
                         dataJsonShare = json.loads(data["share"])
 
                         folder = '/' + str(enterprise)+'/digital/temporalP'
-                        path = settings.MEDIA_ROOT + folder
+                        path = folder
                         isPDF = base64_to_pdf(data['file'],path)
 
                         if isPDF:
@@ -640,12 +640,16 @@ def create_share_document(request):
 
 def base64_to_pdf(file,path):
     try:
+        from django.core.files.storage import default_storage
+        from django.core.files.base import ContentFile
         file_bytes = b64decode(file, validate=True)
         print(file_bytes[0:4])
         if file_bytes[0:4] != b"%PDF":
             raise ValueError("Missing the PDF file signature")
-        with open(path, "wb") as f:
-            f.write(file_bytes)
+        if path.startswith('/'): path = path[1:]
+        if default_storage.exists(path):
+            default_storage.delete(path)
+        default_storage.save(path, ContentFile(file_bytes))
         return True
 
     except Exception as err:
@@ -661,12 +665,8 @@ def initial_send(description, form_id, data, dataJsonShare, history_share, enter
     history_share.save()
 
     folder = '/' + str(enterprise)+'/digital/'+str(form_val_update.id)
-    path = settings.MEDIA_ROOT + folder
-
-    if not os.path.exists(path):
-        os.makedirs(path)
     namePDF = str(datetime.now().strftime("%d%m%Y-%H%M%S-%f")) + ".pdf"
-    path += '/'+namePDF
+    path = folder + '/'+namePDF
 
     base64_to_pdf(data['file'],path)
 

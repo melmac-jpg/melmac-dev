@@ -83,23 +83,26 @@ class GeoPortalPointList(APIView):
             geoportal_values = []
             for geoportal in geoportal_vals:
                 try:
-                    path = settings.MEDIA_ROOT + str(geoportal['json_path'])
+                    from django.core.files.storage import default_storage
+                    path = str(geoportal['json_path'])
+                    if path.startswith('/'): path = path[1:]
                     content = ''
-                    with open(path, 'r') as f:
-                        content = f.read()
-                    data_json = json.loads(content)
-                    addresses = []
-                    if data_json and 'addresses' in data_json:
-                        # print(data_json['addresses'].keys())
-                        for key in list(data_json['addresses'].keys()):
-                            for addr in data_json['addresses'][key]:
-                                addresses.append(addr)
-                        geoportal['json_path'] = addresses
+                    if default_storage.exists(path):
+                        with default_storage.open(path, 'rb') as f:
+                            content = f.read().decode('utf-8')
+                    if content:
+                        data_json = json.loads(content)
+                        addresses = []
+                        if data_json and 'addresses' in data_json:
+                            for key in list(data_json['addresses'].keys()):
+                                for addr in data_json['addresses'][key]:
+                                    addresses.append(addr)
+                            geoportal['json_path'] = addresses
 
-                        if 'list' not in request.data:
-                            geoportal_values.append(geoportal)
+                            if 'list' not in request.data:
+                                geoportal_values.append(geoportal)
 
-                except FileNotFoundError:
+                except Exception:
                     pass
 
                 if 'list' in request.data:
@@ -206,19 +209,16 @@ class PointsLoadingThread(Thread):
         enterprise = massive.enterprise_id
         self.total = sheet.max_row - 1
         error_count = 0
-        loc_file_name = '/dir.json'
-        path = settings.MEDIA_ROOT
+        loc_file_name = 'dir.json'
+        path = loc_file_name
 
-        # try:
-        if not os.path.exists(path):
-            os.makedirs(path)
-        path += loc_file_name
-
+        from django.core.files.storage import default_storage
         try:
             content_file = ""
-            with open(path, "r") as f:
-                content_file = f.read()
-            loaded_addresses = json.loads(content_file)
+            if default_storage.exists(path):
+                with default_storage.open(path, "rb") as f:
+                    content_file = f.read().decode('utf-8')
+            loaded_addresses = json.loads(content_file) if content_file else []
         except:
             loaded_addresses = []
         list_addresses = { addr['address'] + ',' + addr['city']: addr for addr in loaded_addresses if addr['address'] and addr['city']}
@@ -362,8 +362,10 @@ class PointsLoadingThread(Thread):
         points_list = {k: list(g) for k, g in itertools.groupby(sorted(data, key=get_attr), get_attr)}
         self.json_data['addresses'] = points_list
 
-        with open(path, "w") as f:
-            f.write(json.dumps(loaded_addresses))
+        from django.core.files.base import ContentFile
+        if default_storage.exists(path):
+            default_storage.delete(path)
+        default_storage.save(path, ContentFile(json.dumps(loaded_addresses).encode('utf-8')))
 
         self.done = True
         self.geoportal.status = 1
@@ -371,15 +373,12 @@ class PointsLoadingThread(Thread):
         #     self.geoportal.status = 3
 
         loc_file_name = 'data_' + str(self.geoportal.id) + '.json'
-        folder = '/' + str(massive.enterprise_id) + '/geoportal/'
-        path = settings.MEDIA_ROOT + folder
+        folder = str(massive.enterprise_id) + '/geoportal/'
+        path = folder + loc_file_name
 
-        if not os.path.exists(path):
-            os.makedirs(path)
-        path += loc_file_name
-
-        with open(path, "w+") as destination:
-            destination.write(json.dumps(self.json_data))
+        if default_storage.exists(path):
+            default_storage.delete(path)
+        default_storage.save(path, ContentFile(json.dumps(self.json_data).encode('utf-8')))
 
         self.geoportal.json_path = folder + loc_file_name
 
@@ -454,12 +453,14 @@ def check_status_points(request):
 
             if geoportal_val.json_path:
 
-                path = settings.MEDIA_ROOT + geoportal_val.json_path
-
-                with open(path, 'r') as f:
-                    json_data = json.loads(f.read())
-
-                response['data'] = json_data
+                from django.core.files.storage import default_storage
+                path = str(geoportal_val.json_path)
+                if path.startswith('/'): path = path[1:]
+                
+                if default_storage.exists(path):
+                    with default_storage.open(path, 'rb') as f:
+                        json_data = json.loads(f.read().decode('utf-8'))
+                    response['data'] = json_data
 
             response['status'] = processed == total
             response['total'] = total

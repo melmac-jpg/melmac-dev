@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { DefaultEditor, LocalDataSource } from 'ng2-smart-table';
+import { DefaultEditor, LocalDataSource } from 'angular2-smart-table';
 import { ContactsService } from '../../services/contacts.service';
 import { ToastService } from '../../usable/toast.service';
 import { ContactsTable } from './contacts.table';
@@ -178,7 +178,7 @@ export class ContactsComponent implements OnInit {
       }
       if(!last) {
         let msj = 'Datos erroneos ' + this.settings['columns'][key].title;
-        msj = isPhone ? msj + ', debe tener 10 números' :  msj;
+        msj = isPhone ? msj + ', debe tener 10 nÃºmeros' :  msj;
         this.toastService.showToast('warning', 'Error', msj);
       }
     })
@@ -191,7 +191,7 @@ export class ContactsComponent implements OnInit {
         var REGEX = /^[0-9]+$/;
         break;
       case 'email':
-        var REGEX = /^[a-zA-Z0-9.!#$%&’*+/=?^_`{|}~-]+@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)*$/;
+        var REGEX = /^[a-zA-Z0-9.!#$%&â€™*+/=?^_`{|}~-]+@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)*$/;
         value = value.trim();
         break;
       default:
@@ -255,7 +255,7 @@ export class CustomInputPhoneComponentUser extends DefaultEditor implements OnIn
 
   onBlur(event) {
     this.phone.phoneInd = this.inputObject ? `+${this.inputObject.s.dialCode}-${this.inputObject.s.iso2}` : null;
-    this.cell.setValue(this.phone);
+    this.cell.setValue(this.phone as any);
   }
 
   telInputObject(event) {
@@ -269,7 +269,7 @@ export class CustomInputPhoneComponentUser extends DefaultEditor implements OnIn
     }
     this.inputObject = event;
     this.phone.phoneInd = this.inputObject ? `+${this.inputObject.s.dialCode}-${this.inputObject.s.iso2}` : null;
-    this.cell.setValue(this.phone);
+    this.cell.setValue(this.phone as any);
   }
 
 }

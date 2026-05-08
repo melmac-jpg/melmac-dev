@@ -5,7 +5,7 @@ import { ToastService } from '../../../usable/toast.service';
 import { Location } from '@angular/common';
 import { NbDialogRef, NbDialogService } from '@nebular/theme';
 import { CustomDataSource } from '../../../usable/custom.dataSource';
-import { LocalDataSource, Ng2SmartTableComponent, DefaultFilter } from 'ng2-smart-table';
+import { LocalDataSource, Angular2SmartTableComponent, DefaultFilter } from 'angular2-smart-table';
 import { FormControl } from "@angular/forms";
 import { debounceTime, distinctUntilChanged, filter, map } from "rxjs/operators";
 import { HttpClient } from '@angular/common/http';
@@ -23,7 +23,7 @@ export class SendComponent implements OnInit {
   charts = undefined;
   chart = false;
 
-  @ViewChild('table') table: Ng2SmartTableComponent;
+  @ViewChild('table') table: Angular2SmartTableComponent;
 
   dataChanged = [];
   selectedItems = [];
@@ -70,12 +70,12 @@ export class SendComponent implements OnInit {
         type: 'string',
       },
       shared_media: {
-        title: 'Medio de envío',
+        title: 'Medio de envÃ­o',
         type: 'html',
         valuePrepareFunction: function(cell, row) {
           if (cell){
-            if (cell == 'correo electrónico')
-              return 'Correo Electrónico';
+            if (cell == 'correo electrÃ³nico')
+              return 'Correo ElectrÃ³nico';
             else if (cell == 'WhatsApp')
               return 'WhatsApp';
             else if (cell == 'SMS')
@@ -88,7 +88,7 @@ export class SendComponent implements OnInit {
           config: {
             selectText: 'Todos',
             list: [
-              {value: 'correo electrónico', title: 'Correo Electrónico'},
+              {value: 'correo electrÃ³nico', title: 'Correo ElectrÃ³nico'},
               {value: 'Whatsapp', title: 'WhatsApp'},
               {value: 'SMS', title: 'SMS'},
             ],
@@ -101,7 +101,7 @@ export class SendComponent implements OnInit {
         type: 'string',
       },
       modify_date_d: {
-        title: 'Fecha de Envío',
+        title: 'Fecha de EnvÃ­o',
         valuePrepareFunction: function(cell, row) {
           return (cell);
         },
@@ -324,7 +324,7 @@ export class SendComponent implements OnInit {
   download(){
     console.log(this.list_send.max_page)
     console.log(this.list_send)
-    let csv = '\uFEFF#,Documento,Medio de envío,Destinatario,Fecha de Envío,Hora,Estado\n'; // Cabecera del CSV
+    let csv = '\uFEFF#,Documento,Medio de envÃ­o,Destinatario,Fecha de EnvÃ­o,Hora,Estado\n'; // Cabecera del CSV
 
     this.list_send.datas.forEach((item) => {
       csv += `${item.id},${item.form_enterprise_id__name},${item.shared_media},${item.shared_to},${item.modify_date_d},${item.modify_date_t},${item.process_state__name}\n`;
@@ -467,7 +467,7 @@ export class SendComponent implements OnInit {
     if (this.items > 0) {
       this.dialogService.open(ResendConfirmComponent, {context:{ parentComponent:this }});
     } else {
-      this.toastService.showToast('warning', 'Atención', 'Por favor selecciona un documento.');
+      this.toastService.showToast('warning', 'AtenciÃ³n', 'Por favor selecciona un documento.');
     }
   }
 
@@ -648,6 +648,7 @@ export class CustomInputDateFilterComponentAnswer extends DefaultFilter implemen
   inputTextControl = new FormControl();
   change_value = true;
   value = '';
+  delay: number;
   constructor() {
     super();
   }

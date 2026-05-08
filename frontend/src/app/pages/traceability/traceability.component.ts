@@ -1,5 +1,5 @@
 import { Component, OnChanges, OnInit, SimpleChanges } from '@angular/core';
-import { DefaultFilter, LocalDataSource } from 'ng2-smart-table';
+import { DefaultFilter, LocalDataSource } from 'angular2-smart-table';
 import { AnswerService } from '../../services/answer.service';
 import { TraceabilityService } from '../../services/traceability.service';
 import { ToastService } from '../../usable/toast.service';
@@ -45,7 +45,7 @@ export class TraceabilityComponent implements OnInit {
         type: 'string',
       },
       action: {
-        title: 'Acción',
+        title: 'AcciÃ³n',
         type: 'string',
         valuePrepareFunction: (value) => {
           return this.action[value] || '';
@@ -56,13 +56,13 @@ export class TraceabilityComponent implements OnInit {
         filter: {
           type: 'list',
           config: {
-            selectText: 'Seleccionar Acción',
+            selectText: 'Seleccionar AcciÃ³n',
             list: [],
           },
         },
       },
       description: {
-        title: 'Descripción',
+        title: 'DescripciÃ³n',
         type: 'string',
       },
       creation_date: {
@@ -155,7 +155,7 @@ export class TraceabilityComponent implements OnInit {
   getTXT() {
     let data = {}
     data['user'] = this.user;
-    let filters = this.trace_send.getFilter().filters
+    let filters = (this.trace_send.getFilter() as any).filters;
     if(filters && filters.length > 0) {
       filters.forEach(filter => {
         if(filter['search'] != '') {
@@ -201,6 +201,7 @@ export class CustomInputDateFilterComponentAnswer extends DefaultFilter implemen
   inputTextControl = new FormControl();
   change_value = true;
   value = '';
+  delay: number;
   constructor() {
     super();
   }

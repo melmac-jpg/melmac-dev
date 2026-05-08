@@ -1,4 +1,4 @@
-<div class="row">
+﻿<div class="row">
   <div class="col-xxl-12">
       <nb-card>
           <nb-card-header>
@@ -44,12 +44,12 @@
                                   Resumen
                                 </nb-card-header>
                                 <nb-card-body>
-                                  <ng2-smart-table id="summary-table" [settings]="settingsSummary" [source]="sourceSummary" (edit)="getElementFile($event)"></ng2-smart-table>
+                                  <angular2-smart-table id="summary-table" [settings]="settingsSummary" [source]="sourceSummary" (edit)="getElementFile($event)"></angular2-smart-table>
                                 </nb-card-body>
                               </nb-card>
 
                               <div class="inputGroup">
-                                <label class="label" for="inputMessagers">Número de rutas</label>
+                                <label class="label" for="inputMessagers">NÃºmero de rutas</label>
                                 <input id="inputMessagers" type="number" nbInput fullWidth shape="semi-round" placeholder="Cantidad rutas" [(ngModel)]="inputMessagersModel" formControlName="inputMessagers">
                               </div>
 

@@ -1,4 +1,4 @@
-<nb-card [nbSpinner]="loading" nbSpinnerStatus="primary">
+﻿<nb-card [nbSpinner]="loading" nbSpinnerStatus="primary">
     <nb-card-header>
         <label>Historial De Documentos - {{name_user}} </label>
 
@@ -7,7 +7,7 @@
 </nb-card>
 <nb-card *ngIf="token_validate">
     <nb-card-body [nbSpinner]="loading" nbSpinnerStatus="success">
-        <ng2-smart-table [settings]="settings" [source]="list_answer"></ng2-smart-table>
+        <angular2-smart-table [settings]="settings" [source]="list_answer"></angular2-smart-table>
     </nb-card-body>
 </nb-card>
 

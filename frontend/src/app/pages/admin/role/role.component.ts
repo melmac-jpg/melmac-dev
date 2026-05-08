@@ -1,4 +1,4 @@
-import { LocalDataSource } from 'ng2-smart-table';
+import { LocalDataSource } from 'angular2-smart-table';
 import { AdminService } from './../../../services/admin.service';
 import { Component, OnInit, Inject } from '@angular/core';
 import { NbComponentStatus, NbDialogRef, NbDialogService, NbGlobalPhysicalPosition, NbGlobalPosition, NbToastrConfig, NbToastrService } from '@nebular/theme';
@@ -6,7 +6,7 @@ import { MatDialog, MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dial
 
 import { OnChanges, SimpleChanges } from "@angular/core";
 import { FormControl } from "@angular/forms";
-import { DefaultFilter } from "ng2-smart-table";
+import { DefaultFilter } from "angular2-smart-table";
 import { debounceTime, distinctUntilChanged } from "rxjs/operators";
 
 @Component({
@@ -28,6 +28,7 @@ import { debounceTime, distinctUntilChanged } from "rxjs/operators";
 
 export class CustomInputTextFilterComponent extends DefaultFilter implements OnInit, OnChanges {
   inputControl = new FormControl();
+  delay: number;
 
   constructor() {
     super();
@@ -95,7 +96,7 @@ export class RoleComponent implements OnInit {
 
   settings = {
     mode: 'external',
-    noDataMessage: 'Lista de roles vacía',
+    noDataMessage: 'Lista de roles vacÃ­a',
     actions:{
       columnTitle: "Acciones",
       add: this.onPermit(10),
@@ -127,7 +128,7 @@ export class RoleComponent implements OnInit {
         }
       },
       description: {
-        title: 'Descripción',
+        title: 'DescripciÃ³n',
         type: 'string',
         filter: {
           type: "custom",
@@ -213,7 +214,7 @@ export class RoleComponent implements OnInit {
             this.status = 'success';
             this.title = 'Listo';
             this.content = 'Registro eliminado correctamente';
-            //Eliminado y actualización de la tabla
+            //Eliminado y actualizaciÃ³n de la tabla
             this.source.remove(event.data);
             this.source.refresh();
           }
@@ -327,7 +328,7 @@ export class RoleDialogComponent implements OnInit{
             if (response['status']){
               response['data']['state'] = true;
 
-              //Incluir nueva fila y actualización de la tabla
+              //Incluir nueva fila y actualizaciÃ³n de la tabla
               this.data.parentComponent.source.add(response['data']);
               this.data.parentComponent.source.refresh();
 
@@ -378,7 +379,7 @@ export class RoleDialogComponent implements OnInit{
           this.data.parentComponent.getService().updateRole(this.data.role.id, data).subscribe(response => {
             // console.log(response);
             if (response['status']){
-              //Incluir actualización de datos en la fila y actualización de la tabla
+              //Incluir actualizaciÃ³n de datos en la fila y actualizaciÃ³n de la tabla
               this.data.row.data.name=name;
               this.data.row.data.description=descrip;
               this.data.parentComponent.source.refresh();
@@ -440,7 +441,7 @@ export class RoleDialogComponent implements OnInit{
 
   validAll(permissions) {
     let all = true;
-    if (this.permissions != []) {
+    if (this.permissions && Object.keys(this.permissions).length > 0) {
       Object.keys(this.permissions).forEach(element => {
         this.permissions[element].forEach(permit => {
           if (!permissions.includes(permit['id'])) {

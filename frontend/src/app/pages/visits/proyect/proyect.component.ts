@@ -1,10 +1,10 @@
-import { Component, OnInit,TemplateRef  } from '@angular/core';
+﻿import { Component, OnInit,TemplateRef  } from '@angular/core';
 import { NbDialogRef, NbDialogService } from '@nebular/theme';
 import { ModalsProyectComponent } from './modals-proyect/modals-proyect.component';
 import { VisitsService } from '../../../services/visits.service';
 import { SwitchService } from '../../../services/switch.service';
 import { Router } from '@angular/router';
-import { LocalDataSource } from 'ng2-smart-table';
+import { LocalDataSource } from 'angular2-smart-table';
 import { ToastService } from '../../../usable/toast.service';
 import { Location } from '@angular/common';
 
@@ -63,7 +63,7 @@ export class ProyectComponent implements OnInit {
         type: 'string',
       },
       description: {
-        title: 'Descripción',
+        title: 'DescripciÃ³n',
         type: 'string',
       },
     },

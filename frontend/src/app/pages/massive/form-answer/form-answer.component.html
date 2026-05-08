@@ -1,4 +1,4 @@
-<nb-card>
+﻿<nb-card>
     <nb-card-header>
         Subida de Archivo Excel
     </nb-card-header>
@@ -14,7 +14,7 @@
                     [value]="admin.id">{{ admin.first_name }} {{ admin.first_last_name }}</nb-option>
             </nb-select>
             <input type="text" name="form_set" (ngModelChange)="onInput($event)" class="form-control"
-                [ngModel]="form_name" placeholder="Título del documento" maxlength="100">
+                [ngModel]="form_name" placeholder="TÃ­tulo del documento" maxlength="100">
             <input type="file" class="file-input" (change)="onFileSelected($event)" [ngModel]="file_name" #fileUpload>
             <div class="file-upload">
                 <button nbButton status="primary" class="upload-btn" shape="round" (click)="fileUpload.click()">
@@ -32,6 +32,6 @@
     </nb-card-header>
 
     <nb-card-body>
-        <ng2-smart-table [settings]="settings" [source]="source"></ng2-smart-table>
+        <angular2-smart-table [settings]="settings" [source]="source"></angular2-smart-table>
     </nb-card-body>
 </nb-card>

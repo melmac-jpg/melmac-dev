@@ -1,5 +1,5 @@
-import { Component, OnInit } from '@angular/core';
-import { LocalDataSource } from 'ng2-smart-table';
+﻿import { Component, OnInit } from '@angular/core';
+import { LocalDataSource } from 'angular2-smart-table';
 import { AnswerService } from '../../../services/answer.service';
 import { FormService } from '../../../services/form.service';
 import { ToastService } from '../../../usable/toast.service';
@@ -125,18 +125,18 @@ export class FormAnswerComponent implements OnInit {
               this.toastService.showToast('success', 'Subida Masiva', 'Proceso iniciado.');
               this.loading = false;
             } else {
-              this.toastService.showToast('danger', 'Error!', 'Algo salió mal, verifica el archivo.');
+              this.toastService.showToast('danger', 'Error!', 'Algo saliÃ³ mal, verifica el archivo.');
               this.loading = false;
             }
           }, error => {
-            this.toastService.showToast('danger', 'Error!', 'Algo salió mal, verifica el archivo.');
+            this.toastService.showToast('danger', 'Error!', 'Algo saliÃ³ mal, verifica el archivo.');
             this.loading = false;
           });
       } else {
         this.loading = false;
       }
     } else {
-      this.toastService.showToast('warning', 'Datos incompletos!', 'Ingresa todos los parámetros.');
+      this.toastService.showToast('warning', 'Datos incompletos!', 'Ingresa todos los parÃ¡metros.');
       this.loading = false;
     }
 

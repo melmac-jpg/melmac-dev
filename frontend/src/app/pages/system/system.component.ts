@@ -1,10 +1,10 @@
 import { Component, OnInit, OnChanges, SimpleChanges, Input } from '@angular/core';
 
 import { FormControl } from '@angular/forms';
-import { DefaultFilter } from 'ng2-smart-table';
+import { DefaultFilter } from 'angular2-smart-table';
 import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
 import { SystemService } from '../../services/system.service';
-import { ViewCell } from 'ng2-smart-table';
+
 
 @Component({
   template: `
@@ -18,7 +18,7 @@ import { ViewCell } from 'ng2-smart-table';
     </div>
   `,
 })
-export class CustomRenderComponent implements ViewCell, OnInit {
+export class CustomRenderComponent implements OnInit {
 
   status_list = [
     {
@@ -187,7 +187,7 @@ export class SystemComponent implements OnInit {
           if (cell == 1){
             return 'Servidor';
           } else {
-            return 'Móvil';
+            return 'MÃ³vil';
           }
         }
       },
@@ -282,6 +282,7 @@ export class SystemComponent implements OnInit {
 })
 export class CustomInputTextFilterComponentAnswer extends DefaultFilter implements OnInit, OnChanges {
   inputControl = new FormControl();
+  delay: number;
 
   constructor() {
     super();

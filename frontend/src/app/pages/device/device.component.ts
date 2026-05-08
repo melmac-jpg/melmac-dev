@@ -1,5 +1,5 @@
 import { filter } from 'rxjs/operators';
-import { LocalDataSource } from 'ng2-smart-table';
+import { LocalDataSource } from 'angular2-smart-table';
 import { AdminService } from './../../services/admin.service';
 import { Component, OnInit } from '@angular/core';
 import { NbDialogRef, NbDialogService, NbGlobalPosition, NbComponentStatus, NbGlobalPhysicalPosition, NbToastrConfig, NbToastrService } from '@nebular/theme';
@@ -8,7 +8,7 @@ import { DeviceService } from '../../services/device.service';
 
 import { OnChanges, SimpleChanges } from "@angular/core";
 import { FormControl } from "@angular/forms";
-import { DefaultFilter } from "ng2-smart-table";
+import { DefaultFilter } from "angular2-smart-table";
 import { debounceTime, distinctUntilChanged } from "rxjs/operators";
 @Component({
   selector: "input-filter",
@@ -30,6 +30,7 @@ import { debounceTime, distinctUntilChanged } from "rxjs/operators";
 
 export class CustomInputTextFilterComponentDevice extends DefaultFilter implements OnInit, OnChanges {
   inputControl = new FormControl();
+  delay: number;
 
   constructor() {
     super();
@@ -59,7 +60,7 @@ export class CustomInputTextFilterComponentDevice extends DefaultFilter implemen
 })
 export class TypeDeviceComponent implements OnInit {
 
-  title = "Categorías de Dispositivos"
+  title = "CategorÃ­as de Dispositivos"
 
   source: LocalDataSource = new LocalDataSource();
 
@@ -100,17 +101,17 @@ export class TypeDeviceComponent implements OnInit {
   }
 
   onCreate(event):void {
-    this.open({title:"Crear categoría de dispositivo", typeModal:1, parentComponent:this});
+    this.open({title:"Crear categorÃ­a de dispositivo", typeModal:1, parentComponent:this});
   }
 
   onEdit(event):void {
-    var data = {title:"Editar categoría de dispositivo - " + event.data['name'], typeModal:2, parentComponent:this, inputName:event.data['name'], textDescription:event.data['description'], iconSelected:event.data['icon'], stateToggle:event.data['state'], row:event};
+    var data = {title:"Editar categorÃ­a de dispositivo - " + event.data['name'], typeModal:2, parentComponent:this, inputName:event.data['name'], textDescription:event.data['description'], iconSelected:event.data['icon'], stateToggle:event.data['state'], row:event};
     const dialogRef = this.dialogService.open(DialogComponent, {context:data});
 
   }
 
   onDeleteConfirm(event): void {
-    const dialogRef = this.dialogService.open(ConfirmDialog, {context:{data:{title: 'Eliminar categoría de dispositivo- ' + event.data['name'], content: 'Estas seguro de eliminar esta Categoría?'}}});
+    const dialogRef = this.dialogService.open(ConfirmDialog, {context:{data:{title: 'Eliminar categorÃ­a de dispositivo- ' + event.data['name'], content: 'Estas seguro de eliminar esta CategorÃ­a?'}}});
     dialogRef.onClose.subscribe(result => {
       if (result == true) {
         this.service.deleteDeviceType(event.data.id).subscribe(response => {
@@ -118,7 +119,7 @@ export class TypeDeviceComponent implements OnInit {
             this.status = 'success';
             this.toast_title = 'Listo';
             this.toast_content = 'Registro eliminado correctamente';
-            //Eliminado y actualización de la tabla
+            //Eliminado y actualizaciÃ³n de la tabla
             this.source.remove(event.data);
             this.source.refresh();
           }
@@ -146,7 +147,7 @@ export class TypeDeviceComponent implements OnInit {
 
   settings = {
     mode: 'external',
-    noDataMessage: 'Sin categorías',
+    noDataMessage: 'Sin categorÃ­as',
     actions:{
       columnTitle: "Acciones",
       add: this.onPermit(20),
@@ -154,7 +155,7 @@ export class TypeDeviceComponent implements OnInit {
       delete: this.onPermit(22),
     },
     add: {
-      addButtonContent: '<i class="nb-plus" itemprop="Nueva categoría de dispositivo"></i>',
+      addButtonContent: '<i class="nb-plus" itemprop="Nueva categorÃ­a de dispositivo"></i>',
       createButtonContent: '<i class="nb-checkmark"></i>',
       cancelButtonContent: '<i class="nb-close"></i>',
     },
@@ -178,7 +179,7 @@ export class TypeDeviceComponent implements OnInit {
         }
       },
       description: {
-        title: 'Descripción',
+        title: 'DescripciÃ³n',
         type:'string',
         filter: {
           type: "custom",
@@ -270,7 +271,7 @@ export class DeviceComponent implements OnInit {
 
   settings = {
     // mode: 'external',
-    noDataMessage: 'Lista de dispositivos vacía',
+    noDataMessage: 'Lista de dispositivos vacÃ­a',
     pager: {
       display: true,
       perPage: 10,
@@ -282,7 +283,7 @@ export class DeviceComponent implements OnInit {
       delete: this.onPermit(27),
     },
     add: {
-      addButtonContent: '<i class="nb-plus" itemprop="Nueva categoría"></i>',
+      addButtonContent: '<i class="nb-plus" itemprop="Nueva categorÃ­a"></i>',
       createButtonContent: '<i class="nb-checkmark"></i>',
       cancelButtonContent: '<i class="nb-close"></i>',
       confirmCreate: true,
@@ -424,7 +425,7 @@ export class DeviceComponent implements OnInit {
   }
 
   onDeleteConfirm(event): void {
-    const dialogRef = this.dialogService.open(ConfirmDialog, {context:{data:{title: 'Confirmar eliminación', content: 'Estas seguro de eliminar el dispositivo?'}}});
+    const dialogRef = this.dialogService.open(ConfirmDialog, {context:{data:{title: 'Confirmar eliminaciÃ³n', content: 'Estas seguro de eliminar el dispositivo?'}}});
     dialogRef.onClose.subscribe(result => {
       if (result == true) {
         this.service.deleteDevice(event.data.id).subscribe(response => {
@@ -519,11 +520,11 @@ export class DialogComponent implements OnInit{
 
   icons = {
     1: {
-      name:"Móvil",
+      name:"MÃ³vil",
       value:"mobile",
     },
     2: {
-      name:"Cámara",
+      name:"CÃ¡mara",
       value:"camera",
     },
     3: {
@@ -614,7 +615,7 @@ export class DialogComponent implements OnInit{
       if (undefined == this.inputName || "undefined" == ('' + this.inputName).trim() || !this.inputName) {
         this.parentComponent.status = 'warning';
         this.parentComponent.toast_title = 'Parece que no hay dato';
-        this.parentComponent.toast_content = 'Lo sentimos, pero es necesario que proveas un nombre para la categoría a crear.';
+        this.parentComponent.toast_content = 'Lo sentimos, pero es necesario que proveas un nombre para la categorÃ­a a crear.';
         this.parentComponent.makeToast();
         errors = true;
       } else {
@@ -630,13 +631,13 @@ export class DialogComponent implements OnInit{
           if (response['status']){
             response['data']['state'] = true;
 
-            //Incluir nueva fila y actualización de la tabla
+            //Incluir nueva fila y actualizaciÃ³n de la tabla
             this.parentComponent.source.add(response['data']);
             this.parentComponent.source.refresh();
 
             this.parentComponent.status = 'success';
             this.parentComponent.toast_title = 'Registrado';
-            this.parentComponent.toast_content = 'Categoría Dispositivo creada con exito!';
+            this.parentComponent.toast_content = 'CategorÃ­a Dispositivo creada con exito!';
             this.parentComponent.makeToast();
             this.dialogRef.close(true);
             this.loading = false;
@@ -654,7 +655,7 @@ export class DialogComponent implements OnInit{
       if (undefined == this.inputName || "undefined" == ('' + this.inputName).trim() || !this.inputName) {
         this.parentComponent.status = 'warning';
         this.parentComponent.toast_title = 'Parece que no hay dato';
-        this.parentComponent.toast_content = 'Lo sentimos, pero es necesario que proveas un nombre para la categoría a crear.';
+        this.parentComponent.toast_content = 'Lo sentimos, pero es necesario que proveas un nombre para la categorÃ­a a crear.';
         this.parentComponent.makeToast();
         errors = true;
       } else {
@@ -667,7 +668,7 @@ export class DialogComponent implements OnInit{
         let data = {name: name, description: descrip, icon:this.iconSelected, state: this.stateToggle};
         this.parentComponent.getService().updateDeviceType(this.row.data.id ,data).subscribe(response => {
           if (response['status']){
-            //Incluir nueva fila y actualización de la tabla
+            //Incluir nueva fila y actualizaciÃ³n de la tabla
             this.row.data.name=name;
             this.row.data.description=descrip;
             this.row.data.icon=this.iconSelected;
@@ -676,7 +677,7 @@ export class DialogComponent implements OnInit{
 
             this.parentComponent.status = 'success';
             this.parentComponent.toast_title = 'Registrado';
-            this.parentComponent.toast_content = 'Categoría Dispositivo actualizada con exito!';
+            this.parentComponent.toast_content = 'CategorÃ­a Dispositivo actualizada con exito!';
             this.parentComponent.makeToast();
             this.dialogRef.close(true);
             this.loading = false;

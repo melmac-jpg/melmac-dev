@@ -67,12 +67,17 @@ def create_qr_link(enterprise, form, url):
     # Crear QR
     name = str(datetime.now().strftime("%d%m%Y-%H%M%S-%f")) + ".png"
     folder = str(enterprise) + '/QR/' + str(form) + '/'
-    path = settings.MEDIA_ROOT + '/' + folder
+    path = folder + name
 
-    if not os.path.exists(path):
-        os.makedirs(path)
-    path += name
+    import tempfile
+    from django.core.files.storage import default_storage
+    from django.core.files import File
 
-    create_qr(url, path)
+    with tempfile.NamedTemporaryFile(suffix='.png') as tmp:
+        create_qr(url, tmp.name)
+        with open(tmp.name, 'rb') as f:
+            if default_storage.exists(path):
+                default_storage.delete(path)
+            default_storage.save(path, File(f))
 
-    return folder + name
+    return path

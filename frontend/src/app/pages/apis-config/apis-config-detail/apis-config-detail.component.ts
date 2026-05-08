@@ -1,5 +1,5 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
-import { LocalDataSource } from 'ng2-smart-table';
+﻿import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { LocalDataSource } from 'angular2-smart-table';
 import { Observable, of } from 'rxjs';
 import { map, startWith } from 'rxjs/operators';
 import { ApisConfigService } from '../../../services/apis-config.service';
@@ -62,7 +62,7 @@ export class ApisConfigDetailComponent implements OnInit {
     },
     columns: {
       param: {
-        title: 'Parámetro',
+        title: 'ParÃ¡metro',
         type: 'string',
         filter: false
       },
@@ -107,7 +107,7 @@ export class ApisConfigDetailComponent implements OnInit {
         addable: false,
       },
       description: {
-        title: 'Descripción',
+        title: 'DescripciÃ³n',
         type: 'string',
         filter: false
       }
@@ -197,7 +197,7 @@ export class ApisConfigDetailComponent implements OnInit {
           for (let i = 0; i < trAll.length; i++) {
             let tdall = trAll[i].querySelectorAll('td')
             for (let j = 0; j < tdall.length; j++) {
-              let div = tdall[j].querySelectorAll('ng2-smart-table-cell > table-cell-view-mode > div > div')
+              let div = tdall[j].querySelectorAll('angular2-smart-table-cell > table-cell-view-mode > div > div')
               if (div.length > 0 && ['user_hash', 'form_hash'].includes(div[0].textContent)) {
                 let row1 = tdall[0].querySelectorAll('td > ng2-st-tbody-edit-delete')
                 if (row1.length > 0) {
@@ -226,7 +226,7 @@ export class ApisConfigDetailComponent implements OnInit {
       case 2: // Firma Biofacial
         field_type = 10;
         break;
-      case 3: // Firma Cédula
+      case 3: // Firma CÃ©dula
         field_type = 18;
       case 4: // Firma OTP
         field_type = 22;
@@ -355,7 +355,7 @@ export class ApisConfigDetailComponent implements OnInit {
   }
 
   copyCode() {
-    this.toastService.showToast('success', 'Listo', 'Código copidado correctamente.');
+    this.toastService.showToast('success', 'Listo', 'CÃ³digo copidado correctamente.');
   }
 
   getJson(){

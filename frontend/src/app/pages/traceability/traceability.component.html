@@ -1,4 +1,4 @@
-<nb-card [nbSpinner]="loading">
+﻿<nb-card [nbSpinner]="loading">
     <nb-card-header>
         Trazabilidad
         <button *ngIf="!filter_enterprise" shape="round" class="end-float pt-0 pb-0" nbTooltip="Descargar Registro"
@@ -35,6 +35,6 @@
             </nb-accordion-item>
         </nb-accordion>
 
-        <ng2-smart-table [settings]="settings" [source]="trace_send"></ng2-smart-table>
+        <angular2-smart-table [settings]="settings" [source]="trace_send"></angular2-smart-table>
     </nb-card-body>
 </nb-card>

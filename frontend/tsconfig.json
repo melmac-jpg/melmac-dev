@@ -1,6 +1,7 @@
 {
   "compileOnSave": false,
   "compilerOptions": {
+    "skipLibCheck": true,
     "importHelpers": true,
     "module": "es2020",
     "outDir": "./dist/out-tsc",
@@ -18,6 +19,11 @@
     ],
     "plugins": [
       { "name": "tslint-language-service"}
-    ]
+    ],
+    "baseUrl": "./",
+    "paths": {
+      "ng2-tel-input": ["src/app/usable/ng2-tel-input.module"],
+      "angular2-signaturepad": ["src/app/usable/signature-pad.module"]
+    }
   }
 }

@@ -60,6 +60,11 @@
               "zrender/lib/svg/svg",
               "zrender/lib/vml/vml"
             ],
+            "stylePreprocessorOptions": {
+              "includePaths": [
+                "node_modules"
+              ]
+            },
             "vendorChunk": true,
             "extractLicenses": false,
             "buildOptimizer": false,

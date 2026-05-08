@@ -1,12 +1,12 @@
 import { NbDialogService, NbDialogRef } from '@nebular/theme';
 import { Component, OnInit } from '@angular/core';
-import { LocalDataSource } from 'ng2-smart-table';
+import { LocalDataSource } from 'angular2-smart-table';
 import { ParameterService } from '../../../services/parameter.service';
 import { ToastService } from '../../../usable/toast.service';
 
 import { OnChanges, SimpleChanges } from "@angular/core";
 import { FormControl } from "@angular/forms";
-import { DefaultFilter } from "ng2-smart-table";
+import { DefaultFilter } from "angular2-smart-table";
 import { debounceTime, distinctUntilChanged } from "rxjs/operators";
 
 @Component({
@@ -29,6 +29,7 @@ import { debounceTime, distinctUntilChanged } from "rxjs/operators";
 
 export class CustomInputTextFilterComponentParameter extends DefaultFilter implements OnInit, OnChanges {
   inputControl = new FormControl();
+  delay: number;
 
   constructor() {
     super();
@@ -61,7 +62,7 @@ export class ParameterComponent implements OnInit {
 
   settings = {
     mode: 'external',
-    noDataMessage: 'Lista de parámetros vacía',
+    noDataMessage: 'Lista de parÃ¡metros vacÃ­a',
     actions:{
       columnTitle: "Acciones",
       add: false,
@@ -136,7 +137,7 @@ export class ParameterComponent implements OnInit {
 
   onEdit(event):void {
     var data = event.data;
-    const dialogRef = this.dialogService.open(ParameterDialogComponent, {context:{data: {title:"Editar Parámetro", parentComponent:this, parameter:data, row:event}}});
+    const dialogRef = this.dialogService.open(ParameterDialogComponent, {context:{data: {title:"Editar ParÃ¡metro", parentComponent:this, parameter:data, row:event}}});
   }
 
 }
@@ -204,7 +205,7 @@ export class ParameterDialogComponent implements OnInit{
         this.data.row.data.description = param && param.length > 0 ? param[0]['description'] : '--'
         this.data.row.data.value=this.value;
         this.data.parentComponent.data.refresh();
-        this.data.parentComponent.toastService.showToast('success', 'Cambio realizado', 'Parámetro ha sido modificada exitosamente!');
+        this.data.parentComponent.toastService.showToast('success', 'Cambio realizado', 'ParÃ¡metro ha sido modificada exitosamente!');
         this.loading = false;
       },
       error => {

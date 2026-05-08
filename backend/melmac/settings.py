@@ -26,7 +26,7 @@ SECRET_KEY = 'django-insecure-3i7a0z^hbv+usl0%$!ffl4nlu=4-+_9l)*j0#^n4lama6#jm41
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = os.environ.get('ALLOWED_HOSTS', 'localhost,127.0.0.1').split(',')
 
 
 # Application definition
@@ -42,6 +42,7 @@ INSTALLED_APPS = [
     'rest_framework',
     'rest_framework.authtoken',
     'corsheaders',
+    'storages',
     # 'debug_toolbar',
 ]
 
@@ -77,9 +78,7 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'melmac.wsgi.application'
 
-CORS_ORIGIN_WHITELIST = [
-    'http://localhost:4200'
-]
+CORS_ORIGIN_WHITELIST = os.environ.get('CORS_ORIGIN_WHITELIST', 'http://localhost:4200,http://localhost').split(',')
 
 # Database
 # https://docs.djangoproject.com/en/3.2/ref/settings/#databases
@@ -87,17 +86,19 @@ CORS_ORIGIN_WHITELIST = [
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql',
-        'NAME': 'melmac',
-        'HOST': 'localhost',
-        'USER': 'postgres',
-        'PASSWORD': 'admin',
+        'NAME': os.environ.get('POSTGRES_DB', 'melmac'),
+        'HOST': os.environ.get('POSTGRES_HOST', 'localhost'),
+        'USER': os.environ.get('POSTGRES_USER', 'postgres'),
+        'PASSWORD': os.environ.get('POSTGRES_PASSWORD', 'admin'),
+        'PORT': os.environ.get('POSTGRES_PORT', '5432'),
     },
     'replica': {
         'ENGINE': 'django.db.backends.postgresql',
-        'NAME': 'melmac',
-        'HOST': 'localhost',
-        'USER': 'postgres',
-        'PASSWORD': 'admin',
+        'NAME': os.environ.get('POSTGRES_DB', 'melmac'),
+        'HOST': os.environ.get('POSTGRES_HOST', 'localhost'),
+        'USER': os.environ.get('POSTGRES_USER', 'postgres'),
+        'PASSWORD': os.environ.get('POSTGRES_PASSWORD', 'admin'),
+        'PORT': os.environ.get('POSTGRES_PORT', '5432'),
     }
 }
 
@@ -157,8 +158,21 @@ MEDIA_URL = '/media/'
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
-MEDIA_ROOT = os.path.join(BASE_DIR, 'upload')
-STATIC_ROOT = os.path.join(BASE_DIR, 'static')
+STATIC_ROOT = os.environ.get('STATIC_ROOT', os.path.join(BASE_DIR, 'static'))
+
+if os.environ.get('USE_S3', 'False') == 'True':
+    DEFAULT_FILE_STORAGE = 'storages.backends.s3boto3.S3Boto3Storage'
+    AWS_ACCESS_KEY_ID = os.environ.get('MINIO_ROOT_USER', 'minioadmin')
+    AWS_SECRET_ACCESS_KEY = os.environ.get('MINIO_ROOT_PASSWORD', 'minioadmin')
+    AWS_STORAGE_BUCKET_NAME = os.environ.get('MINIO_BUCKET_NAME', 'melmac-media')
+    AWS_S3_ENDPOINT_URL = os.environ.get('MINIO_ENDPOINT_URL', 'http://localhost:9000')
+    AWS_S3_REGION_NAME = 'us-east-1'
+    AWS_S3_SIGNATURE_VERSION = 's3v4'
+    AWS_S3_FILE_OVERWRITE = False
+    AWS_S3_ADDRESSING_STYLE = "path"
+    MEDIA_URL = os.environ.get('MINIO_PUBLIC_URL', AWS_S3_ENDPOINT_URL) + '/' + AWS_STORAGE_BUCKET_NAME + '/'
+else:
+    MEDIA_ROOT = os.path.join(BASE_DIR, 'upload')
 
 URL = 'http://localhost:8000/'
 URL_FRONTEND = 'http://localhost:4200/'

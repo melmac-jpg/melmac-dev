@@ -122,18 +122,16 @@ def run_route(massive, sheet, projects_ent_values):
     # print('massive.id')
     # print(massive.id)
     enterprise = massive.enterprise_id
-    loc_file_name = '/dir.json'
-    path_json_dir = settings.MEDIA_ROOT
+    loc_file_name = 'dir.json'
+    path_json_dir = loc_file_name
 
-    if not os.path.exists(path_json_dir):
-        os.makedirs(path_json_dir)
-    path_json_dir += loc_file_name
-
+    from django.core.files.storage import default_storage
     try:
         content_file = ""
-        with open(path_json_dir, "r") as f:
-            content_file = f.read()
-        loaded_addresses = json.loads(content_file)
+        if default_storage.exists(path_json_dir):
+            with default_storage.open(path_json_dir, "rb") as f:
+                content_file = f.read().decode('utf-8')
+        loaded_addresses = json.loads(content_file) if content_file else []
     except:
         loaded_addresses = []
     list_addresses = { str(addr['address']) + ',' + str(addr['city']): addr for addr in loaded_addresses}
@@ -289,15 +287,15 @@ def run_route(massive, sheet, projects_ent_values):
 
     now_time = datetime.now(tz=TZ_INFO).strftime("%d%m%Y")
     loc_file_name = str(route_val.id) + '_' + now_time + '.json'
-    folder = '/' + str(massive.enterprise_id) + '/route/'
-    path = settings.MEDIA_ROOT + folder
+    folder = str(massive.enterprise_id) + '/route/'
+    path = folder + loc_file_name
 
-    if not os.path.exists(path):
-        os.makedirs(path)
-    path += loc_file_name
+    from django.core.files.base import ContentFile
+    from django.core.files.storage import default_storage
 
-    with open(path, "w+") as destination:
-        destination.write(json_data)
+    if default_storage.exists(path):
+        default_storage.delete(path)
+    default_storage.save(path, ContentFile(json_data.encode('utf-8')))
 
     route_val.json_path = folder + loc_file_name
     route_val.save()
@@ -306,8 +304,9 @@ def run_route(massive, sheet, projects_ent_values):
     massive.save()
 
 
-    with open(path_json_dir, "w") as f:
-        f.write(json.dumps(loaded_addresses))
+    if default_storage.exists(path_json_dir):
+        default_storage.delete(path_json_dir)
+    default_storage.save(path_json_dir, ContentFile(json.dumps(loaded_addresses).encode('utf-8')))
 
 
 @api_view(["POST"])
@@ -375,11 +374,14 @@ def check_status(request, pk):
                 }
             else:
                 route_val = Route.objects.get(massive_file=massive_val)
-                file_path = settings.MEDIA_ROOT + str(route_val.json_path)
+                from django.core.files.storage import default_storage
+                file_path = str(route_val.json_path)
+                if file_path.startswith('/'): file_path = file_path[1:]
 
                 content_file = ""
-                with open(file_path, "r") as f:
-                    content_file = f.read()
+                if default_storage.exists(file_path):
+                    with default_storage.open(file_path, "rb") as f:
+                        content_file = f.read().decode('utf-8')
 
                 addresses_data = json.loads(content_file)
                 res = {}
@@ -411,11 +413,14 @@ def check_status(request, pk):
                 "finished": False,
             }
             if route_val.status in [3, 4]:
-                file_path = settings.MEDIA_ROOT + str(route_val.json_path)
+                from django.core.files.storage import default_storage
+                file_path = str(route_val.json_path)
+                if file_path.startswith('/'): file_path = file_path[1:]
 
                 content_file = ""
-                with open(file_path, "r") as f:
-                    content_file = f.read()
+                if default_storage.exists(file_path):
+                    with default_storage.open(file_path, "rb") as f:
+                        content_file = f.read().decode('utf-8')
 
                 addresses_data = json.loads(content_file)
 
@@ -428,10 +433,12 @@ def check_status(request, pk):
                 for service in services:
                     key = service['service_id']
                     if service['api_route']:
-                        file_path = settings.MEDIA_ROOT +'/' + service['api_route']
+                        file_path = str(service['api_route'])
+                        if file_path.startswith('/'): file_path = file_path[1:]
                         content_file = ""
-                        with open(file_path, "r") as f:
-                            content_file = f.read()
+                        if default_storage.exists(file_path):
+                            with default_storage.open(file_path, "rb") as f:
+                                content_file = f.read().decode('utf-8')
 
                         path_data = json.loads(content_file)
                         services_list[key]['path'] = path_data
@@ -821,11 +828,14 @@ def get_address_process(request, pk):
             route_val = Route.objects.get(massive_file_id=pk, state=True)
             step = route_val.status
 
-            file_path = settings.MEDIA_ROOT + str(route_val.json_path)
+            from django.core.files.storage import default_storage
+            file_path = str(route_val.json_path)
+            if file_path.startswith('/'): file_path = file_path[1:]
 
             content_file = ""
-            with open(file_path, "r") as f:
-                content_file = f.read()
+            if default_storage.exists(file_path):
+                with default_storage.open(file_path, "rb") as f:
+                    content_file = f.read().decode('utf-8')
 
             addresses_data = json.loads(content_file)
 
@@ -976,11 +986,14 @@ def zonify_location(location, address, aux):
 
 def generate_routes(initial_location, num_messagers, user, route_val, aux):
 
-    file_path = settings.MEDIA_ROOT + str(route_val.json_path)
+    from django.core.files.storage import default_storage
+    file_path = str(route_val.json_path)
+    if file_path.startswith('/'): file_path = file_path[1:]
 
     content_file = ""
-    with open(file_path, "r") as f:
-        content_file = f.read()
+    if default_storage.exists(file_path):
+        with default_storage.open(file_path, "rb") as f:
+            content_file = f.read().decode('utf-8')
 
     addresses_data = json.loads(content_file)
 
@@ -1123,12 +1136,12 @@ def optimize_routes(routes, addresses_data, file_path, enterprise, edit=False, e
         route['detail'].total_time = path_info['time']
         route['path'] = path_info
         file_name = str(enterprise) + '/' + str(route['detail'].service_id) + '/path.json'
-        file_route_path = os.path.join(settings.MEDIA_ROOT, str(enterprise) + '/' + str(route['detail'].service_id))
-        if not os.path.exists(file_route_path):
-            os.makedirs(file_route_path)
-        file_route_path = os.path.join(settings.MEDIA_ROOT, file_name)
-        with open(file_route_path, "w") as f:
-            f.write(json.dumps(path_info))
+        file_route_path = file_name
+        from django.core.files.storage import default_storage
+        from django.core.files.base import ContentFile
+        if default_storage.exists(file_route_path):
+            default_storage.delete(file_route_path)
+        default_storage.save(file_route_path, ContentFile(json.dumps(path_info).encode('utf-8')))
         route['detail'].api_route = file_name
         route['detail'].location_quantity = len(route['points'])
         route['detail'].save()
@@ -1141,8 +1154,9 @@ def optimize_routes(routes, addresses_data, file_path, enterprise, edit=False, e
                 break
 
 
-    with open(file_path, "w") as f:
-        f.write(json.dumps(addresses_data))
+    if default_storage.exists(file_path):
+        default_storage.delete(file_path)
+    default_storage.save(file_path, ContentFile(json.dumps(addresses_data).encode('utf-8')))
 
     if not edit:
         route = routes[0]['service'].route_file
@@ -1253,11 +1267,14 @@ def change_location_to_route(request):
 
         route_val = service_final.route_file
 
-        file_path = settings.MEDIA_ROOT + str(route_val.json_path)
+        from django.core.files.storage import default_storage
+        file_path = str(route_val.json_path)
+        if file_path.startswith('/'): file_path = file_path[1:]
 
         content_file = ""
-        with open(file_path, "r") as f:
-            content_file = f.read()
+        if default_storage.exists(file_path):
+            with default_storage.open(file_path, "rb") as f:
+                content_file = f.read().decode('utf-8')
 
         addresses_data = json.loads(content_file)
 
@@ -1293,13 +1310,15 @@ def change_location_to_route(request):
                 services_list[key]['points'].sort(key=lambda x: x['order'])
 
         for service in routes_val:
-            file_path = settings.MEDIA_ROOT +'/'+ str(service['detail'].api_route)
+            file_path = str(service['detail'].api_route)
+            if file_path.startswith('/'): file_path = file_path[1:]
             path_data = []
             # try:
             content_file = ""
-            with open(file_path, "r") as f:
-                content_file = f.read()
-            path_data = json.loads(content_file)
+            if default_storage.exists(file_path):
+                with default_storage.open(file_path, "rb") as f:
+                    content_file = f.read().decode('utf-8')
+            if content_file: path_data = json.loads(content_file)
             services_list[service['service'].id]['path'] = path_data
             # except Exception as e:
             #     print(e)
@@ -1445,11 +1464,15 @@ def assign_messagers(request):
         pk = data['id']
         route_val = Route.objects.get(massive_file_id=pk, status=3, state=True)
 
-        file_path = settings.MEDIA_ROOT + str(route_val.json_path)
+        from django.core.files.storage import default_storage
+        from django.core.files.base import ContentFile
+        file_path = str(route_val.json_path)
+        if file_path.startswith('/'): file_path = file_path[1:]
 
         content_file = ""
-        with open(file_path, "r") as f:
-            content_file = f.read()
+        if default_storage.exists(file_path):
+            with default_storage.open(file_path, "rb") as f:
+                content_file = f.read().decode('utf-8')
 
         addresses_data = json.loads(content_file)
 
@@ -1502,8 +1525,9 @@ def assign_messagers(request):
 
             Service_Trazability.objects.bulk_create(trace_objs)
 
-            with open(file_path, "w") as f:
-                f.write(json.dumps(addresses_data))
+            if default_storage.exists(file_path):
+                default_storage.delete(file_path)
+            default_storage.save(file_path, ContentFile(json.dumps(addresses_data).encode('utf-8')))
 
             route_val.status = 4
             route_val.save()
@@ -1622,12 +1646,15 @@ def services_monitor_detail(request, pk):
                 }
                 for location in service_user_val
             ]
-            file_path = settings.MEDIA_ROOT +'/'+ str(service_detail_val.api_route)
+            from django.core.files.storage import default_storage
+            file_path = str(service_detail_val.api_route)
+            if file_path.startswith('/'): file_path = file_path[1:]
             # try:
             content_file = ""
-            with open(file_path, "r") as f:
-                content_file = f.read()
-            path_data = json.loads(content_file)
+            if default_storage.exists(file_path):
+                with default_storage.open(file_path, "rb") as f:
+                    content_file = f.read().decode('utf-8')
+            if content_file: path_data = json.loads(content_file)
 
         response['status'] = True
         status_response = status.HTTP_200_OK
@@ -1786,25 +1813,30 @@ def generate_file_from_route(request):
             name_file = ''
 
             if file_type == 0:
-                file_path = os.path.join(settings.MEDIA_ROOT, str(user_val.enterprise_id), str(route_val_id), 'Subidas.xlsx')
+                from django.core.files.storage import default_storage
+                file_path = os.path.join(str(user_val.enterprise_id), str(route_val_id), 'Subidas.xlsx')
+                if file_path.startswith('/'): file_path = file_path[1:]
 
                 try:
-                    content = None
-                    with open(file_path, 'rb') as f:
-                        content = f.read()
-                    response = HttpResponse(content, content_type='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')
-                    response['Content-Disposition'] = 'attachment; filename="{}"'.format('Subidas.xlsx')
-                    return response
-                except FileNotFoundError:
+                    if default_storage.exists(file_path):
+                        content = None
+                        with default_storage.open(file_path, 'rb') as f:
+                            content = f.read()
+                        response = HttpResponse(content, content_type='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')
+                        response['Content-Disposition'] = 'attachment; filename="{}"'.format('Subidas.xlsx')
+                        return response
+                except Exception:
                     pass
                 # except Exception as error:
                 #     print(type(error), error)
                 #     return response
 
-                file_path = '{}{}'.format(settings.MEDIA_ROOT, str(route_val.json_path))
+                file_path = str(route_val.json_path)
+                if file_path.startswith('/'): file_path = file_path[1:]
                 json_data = []
-                with open(file_path, 'r') as f:
-                    json_data = json.loads(f.read())
+                if default_storage.exists(file_path):
+                    with default_storage.open(file_path, 'rb') as f:
+                        json_data = json.loads(f.read().decode('utf-8'))
 
                 file_data = [
                     [
@@ -1834,17 +1866,18 @@ def generate_file_from_route(request):
                     name_file = 'Subidas.xlsx'
 
             elif file_type == 1:
-                file_path = os.path.join(settings.MEDIA_ROOT, str(user_val.enterprise_id), str(route_val_id), 'Error.xlsx')
+                from django.core.files.storage import default_storage
+                file_path = os.path.join(str(user_val.enterprise_id), str(route_val_id), 'Error.xlsx')
+                if file_path.startswith('/'): file_path = file_path[1:]
 
                 try:
-                    content = None
-                    with open(file_path, 'rb') as f:
-                        content = f.read()
-                    response = HttpResponse(content, content_type='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')
-                    response['Content-Disposition'] = 'attachment; filename="{}"'.format('Error.xlsx')
-                    return response
-                except FileNotFoundError:
-                    pass
+                    if default_storage.exists(file_path):
+                        content = None
+                        with default_storage.open(file_path, 'rb') as f:
+                            content = f.read()
+                        response = HttpResponse(content, content_type='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')
+                        response['Content-Disposition'] = 'attachment; filename="{}"'.format('Error.xlsx')
+                        return response
                 except Exception as error:
                     print(type(error), error)
                     return response
@@ -1858,8 +1891,10 @@ def generate_file_from_route(request):
                 }
                 error_rows = massive_errors_vals.keys()
 
-                file_path = '{}/{}'.format(settings.MEDIA_ROOT, str(massive_file_val.template))
-                data_frame = pd.read_excel(file_path)
+                file_path = str(massive_file_val.template)
+                if file_path.startswith('/'): file_path = file_path[1:]
+                with default_storage.open(file_path, 'rb') as f:
+                    data_frame = pd.read_excel(f)
                 row_values = data_frame.to_numpy().tolist()
                 file_data = []
                 for index, row in enumerate(row_values):
@@ -1874,38 +1909,45 @@ def generate_file_from_route(request):
                     name_file = 'Error.xlsx'
 
             if name_file:
-                file_path = os.path.join(settings.MEDIA_ROOT, str(user_val.enterprise_id), str(route_val_id))
-
-                if not os.path.exists(file_path):
-                    os.makedirs(file_path)
-
-                file_path = os.path.join(file_path, name_file)
+                from django.core.files.storage import default_storage
+                from django.core.files.base import ContentFile
+                import tempfile
+                file_path = os.path.join(str(user_val.enterprise_id), str(route_val_id), name_file)
+                if file_path.startswith('/'): file_path = file_path[1:]
 
                 data_frame = pd.DataFrame(file_data, columns=column_vals)
-
-                data_frame.to_excel(file_path, index=False)
+                
+                with tempfile.NamedTemporaryFile(suffix='.xlsx') as tmp:
+                    data_frame.to_excel(tmp.name, index=False)
+                    with open(tmp.name, 'rb') as f:
+                        if default_storage.exists(file_path):
+                            default_storage.delete(file_path)
+                        default_storage.save(file_path, ContentFile(f.read()))
 
                 try:
                     content = None
-                    with open(file_path, 'rb') as f:
-                        content = f.read()
+                    if default_storage.exists(file_path):
+                        with default_storage.open(file_path, 'rb') as f:
+                            content = f.read()
                     response = HttpResponse(content, content_type='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')
                     response['Content-Disposition'] = 'attachment; filename="{}"'.format('Error.xlsx')
                     return response
-                except FileNotFoundError:
-                    pass
                 except Exception as error:
                     print(type(error), error)
                     return response
 
         elif file_type == 2:
+            from django.core.files.storage import default_storage
             massive_file_val = route_val.massive_file
-            file_path = '{}/{}'.format(settings.MEDIA_ROOT, str(massive_file_val.template))
+            file_path = str(massive_file_val.template)
+            if file_path.startswith('/'): file_path = file_path[1:]
             file_name = os.path.basename(file_path)
-            file_bytes = open(file_path, 'rb')
-            response = HttpResponse(file_bytes, content_type='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')
-            response['Content-Disposition'] = 'attachment; filename="{}"'.format(file_path)
-            return response
+            if default_storage.exists(file_path):
+                with default_storage.open(file_path, 'rb') as f:
+                    file_bytes = f.read()
+                response = HttpResponse(file_bytes, content_type='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')
+                response['Content-Disposition'] = 'attachment; filename="{}"'.format(file_name)
+                return response
 
     except User_Enterprise.DoesNotExist:
         pass

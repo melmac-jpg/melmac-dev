@@ -6,7 +6,7 @@ import { NbDialogService } from '@nebular/theme';
 import { ActivatedRoute, Router } from '@angular/router';
 import { OnChanges, SimpleChanges } from "@angular/core";
 import { FormControl } from "@angular/forms";
-import { DefaultFilter } from "ng2-smart-table";
+import { DefaultFilter } from "angular2-smart-table";
 import { debounceTime, distinctUntilChanged } from "rxjs/operators";
 
 @Component({
@@ -29,6 +29,7 @@ import { debounceTime, distinctUntilChanged } from "rxjs/operators";
 
 export class CustomInputTextFilterComponentUser extends DefaultFilter implements OnInit, OnChanges {
   inputControl = new FormControl();
+  delay: number;
 
   constructor() {
     super();
@@ -144,7 +145,7 @@ export class UserComponent {
         },
       },
       identification: {
-        title: 'Identificación',
+        title: 'IdentificaciÃ³n',
         editable: true,
         type: 'number',
         filter: {
@@ -153,7 +154,7 @@ export class UserComponent {
         }
       },
       phone: {
-        title: 'Teléfono',
+        title: 'TelÃ©fono',
         editable: true,
         type: 'number',
         filter: {
@@ -277,7 +278,7 @@ export class UserComponent {
   }
 
   onDeleteConfirm(event): void {
-    const dialogRef = this.dialogService.open(ConfirmDialog, {context:{data:{title: 'Confirmar eliminación', content: 'Estas seguro de eliminar el usuario?'}}});
+    const dialogRef = this.dialogService.open(ConfirmDialog, {context:{data:{title: 'Confirmar eliminaciÃ³n', content: 'Estas seguro de eliminar el usuario?'}}});
     dialogRef.onClose.subscribe(result => {
       if (result == true) {
         this.userService.delete(event.data.id).subscribe(response => {
@@ -323,7 +324,7 @@ export class UserComponent {
               this.load = true;
               setTimeout(() => this.router.navigateByUrl('/RefrshComponent', {skipLocationChange: true}).then(()=> this.router.navigate(["/pages/user/"])), 2000);
             } else {
-              const dialogRef = this.dialogService.open(ConfirmDialog, {context:{data:{title: 'Confirmar Habilitación', content: 'Estás seguro de Habilitar el usuario?'}}});
+              const dialogRef = this.dialogService.open(ConfirmDialog, {context:{data:{title: 'Confirmar HabilitaciÃ³n', content: 'EstÃ¡s seguro de Habilitar el usuario?'}}});
               dialogRef.onClose.subscribe(result => {
               if (result == true) {
                   this.toastService.showToast('success', 'Listo', 'Usuario Habilitado correctamente.');
@@ -416,13 +417,13 @@ export class UserComponent {
       if (key != 'id' && key != 'enterprise_id' && data != '' && data != null) {
         if (key == 'identification') {
           if (data.length < 5 || data.length > 11) {
-            this.toastService.showToast('danger', 'Error', 'Datos erroneos ' + this.settings['columns'][key].title + ', tamaño invalido');
+            this.toastService.showToast('danger', 'Error', 'Datos erroneos ' + this.settings['columns'][key].title + ', tamaÃ±o invalido');
             data_validate = false
           }
         }
         if (key == 'phone') {
           if (data.toString().length != 10) {
-            this.toastService.showToast('danger', 'Error', 'Datos erroneos ' + this.settings['columns'][key].title + ', debe tener 10 números');
+            this.toastService.showToast('danger', 'Error', 'Datos erroneos ' + this.settings['columns'][key].title + ', debe tener 10 nÃºmeros');
             data_validate = false
           }
         }
@@ -455,7 +456,7 @@ export class UserComponent {
         break;
       // Email
       case 'email':
-        var REGEX = /^[a-zA-Z0-9.!#$%&’*+/=?^_`{|}~-]+@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)*$/;
+        var REGEX = /^[a-zA-Z0-9.!#$%&â€™*+/=?^_`{|}~-]+@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)*$/;
         value = value.trim();
         break;
       case 'login_state':

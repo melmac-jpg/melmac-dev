@@ -1,5 +1,5 @@
-import { ToastService } from './../../../usable/toast.service';
-import { LocalDataSource } from 'ng2-smart-table';
+﻿import { ToastService } from './../../../usable/toast.service';
+import { LocalDataSource } from 'angular2-smart-table';
 import { NbMenuService, NbComponentStatus, NbDialogService } from '@nebular/theme';
 import { Component, OnInit } from '@angular/core';
 import { filter, map } from 'rxjs/operators';
@@ -116,7 +116,7 @@ export class DeviceMassiveComponent implements OnInit {
           } else {
             toast_type = "danger";
             title = "Error";
-            message = "No se logró cargar el archivo, intentalo de nuevo mas tarde";
+            message = "No se logrÃ³ cargar el archivo, intentalo de nuevo mas tarde";
           }
           this.toast.showToast(toast_type, title, message);
         }, error => {

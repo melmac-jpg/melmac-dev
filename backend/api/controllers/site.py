@@ -966,18 +966,20 @@ def save_image(bArray, id_enterprise, folder, id_user=None, id_profile=None, ext
         folder = id_enterprise + '/' + (id_user + '/' if id_user is not None else '')
     else:
         folder = id_enterprise + '/' + (id_user + '/' if id_user is not None else '') + 'enrolment' + '/' +  (str(id_profile) + '/' if id_profile is not None else '')
-    path = settings.MEDIA_ROOT + '/' + folder
+    path = folder + name_file
+    if path.startswith('/'): path = path[1:]
 
-    if not os.path.exists(path):
-        os.makedirs(path)
-    path += name_file
-
-    with open(path, 'wb+') as destination:
-        if ext ==1:
-            destination.write(base64.decodebytes(bytearray(bArray.replace('data:image/jpeg;base64,','').encode())))
-        else:
-            destination.write(base64.decodebytes(bytearray(bArray.replace('data:image/png;base64,','').encode())))
-        print(folder + name_file)
+    from django.core.files.storage import default_storage
+    from django.core.files.base import ContentFile
+    if ext ==1:
+        file_content = base64.decodebytes(bytearray(bArray.replace('data:image/jpeg;base64,','').encode()))
+    else:
+        file_content = base64.decodebytes(bytearray(bArray.replace('data:image/png;base64,','').encode()))
+        
+    if default_storage.exists(path):
+        default_storage.delete(path)
+    default_storage.save(path, ContentFile(file_content))
+    print(folder + name_file)
     return folder + name_file
 
 

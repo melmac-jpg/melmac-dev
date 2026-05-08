@@ -1,6 +1,6 @@
-<nb-card *ngIf="type_user == 2">
+﻿<nb-card *ngIf="type_user == 2">
     <nb-card-header>
-      Histórico de documentos por usuario
+      HistÃ³rico de documentos por usuario
       <button type="button" nbButton status="basic" shape="rectangle"
         class="btn_eraser" (click)="onAnswer()"
         nbTooltip="Volver" nbTooltipStatus="default" size="small">
@@ -46,7 +46,7 @@
                 </div>
                 <div class="col-12 col-md-4" style="text-align: center;">
                     <label class="label">
-                        Ultima conexión
+                        Ultima conexiÃ³n
                     </label>
                     <br>
                     <label class="label">{{ user_data.last_login | date:'medium' }}</label>
@@ -89,13 +89,13 @@
                     </label>
                     <br>
                     <label *ngIf="user_data.register_platform == 0" class="label">Web</label>
-                    <label *ngIf="user_data.register_platform == 1" class="label">Móvil</label>
+                    <label *ngIf="user_data.register_platform == 1" class="label">MÃ³vil</label>
                     <label *ngIf="user_data.register_platform == 2" class="label">Facebook</label>
-                    <label *ngIf="user_data.register_platform == 3" class="label">Número teléfonico</label>
+                    <label *ngIf="user_data.register_platform == 3" class="label">NÃºmero telÃ©fonico</label>
                 </div>
                 <div class="col-12 col-md-4" style="text-align: center;">
                     <label class="label">
-                        Fecha de Creación
+                        Fecha de CreaciÃ³n
                     </label>
                     <br>
                     <label class="label">{{ user_data.creation_date | date:'medium' }}</label>
@@ -107,7 +107,7 @@
 
 <nb-card *ngIf="loading">
     <nb-card-body>
-        <ng2-smart-table [settings]="settings" [source]="data"></ng2-smart-table>
+        <angular2-smart-table [settings]="settings" [source]="data"></angular2-smart-table>
     </nb-card-body>
 </nb-card>
 <nb-card>

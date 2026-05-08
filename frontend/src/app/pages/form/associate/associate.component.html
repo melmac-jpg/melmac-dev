@@ -1,4 +1,4 @@
-<nb-card class="actions-card">
+﻿<nb-card class="actions-card">
     <nb-accordion>
         <nb-accordion-item [expanded]="card">
             <nb-accordion-item-header>
@@ -14,9 +14,9 @@
                         </nb-card-header>
 
                         <nb-card-body>
-                            <ng2-smart-table [settings]="settings_rol" [source]="source_rol"
+                            <angular2-smart-table [settings]="settings_rol" [source]="source_rol"
                                 (delete)="onDeleteRol($event)">
-                            </ng2-smart-table>
+                            </angular2-smart-table>
                         </nb-card-body>
                     </nb-card>
                     <nb-card>
@@ -27,9 +27,9 @@
                         </nb-card-header>
 
                         <nb-card-body>
-                            <ng2-smart-table [settings]="settings_user" [source]="source_user"
+                            <angular2-smart-table [settings]="settings_user" [source]="source_user"
                                 (delete)="onDeleteUser($event)">
-                            </ng2-smart-table>
+                            </angular2-smart-table>
                         </nb-card-body>
                     </nb-card>
                 </div>
@@ -162,7 +162,7 @@
                             <label for="input-send" class="label">Acceso Enlace</label>
                             <nb-select [(ngModel)]="access" fullWidth class="select-form">
                                 <nb-option value="0">
-                                    Público
+                                    PÃºblico
                                 </nb-option>
                                 <nb-option value="1">
                                     Restringido a usuarios
@@ -187,7 +187,7 @@
                 <div class="row" *ngIf="access == '0'">
                     <div class="col-xl-5 col-lg-5 col-md-4 col-12">
                         <div class="form-group">
-                            <label for="input-send" class="label">Máximo de envíos</label>
+                            <label for="input-send" class="label">MÃ¡ximo de envÃ­os</label>
                             <input id="input-send" type="number" [(ngModel)]="max_send" min="0" class="form-control"
                                 [disabled]="!send_state">
                             <nb-checkbox style="margin-bottom: 5px;" [(checked)]="send_state">
@@ -229,7 +229,7 @@
           <nb-accordion-item-body>
               <div class="row">
                 <nb-card-body>
-                  <ng2-smart-table [settings]="settings" [source]="data" (custom)="onCustom($event)" (create)="onCustom($event)"></ng2-smart-table>
+                  <angular2-smart-table [settings]="settings" [source]="data" (custom)="onCustom($event)" (create)="onCustom($event)"></angular2-smart-table>
                 </nb-card-body>
               </div>
           </nb-accordion-item-body>

@@ -1,6 +1,5 @@
-import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { ServerDataSource } from 'ng2-smart-table';
-import { ServerSourceConf } from 'ng2-smart-table/lib/lib/data-source/server/server-source.conf';
+import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
+import { ServerDataSource } from 'angular2-smart-table';
 import { Observable } from 'rxjs-compat/Observable';
 
 
@@ -8,7 +7,7 @@ import { Observable } from 'rxjs-compat/Observable';
 export class CustomDataSource extends ServerDataSource {
   max_page;
 
-  constructor(protected http: HttpClient, conf: ServerSourceConf | {} = {}, private parent) {
+  constructor(protected http: HttpClient, conf: any | {} = {}, private parent) {
     super(http, conf);
   }
 
@@ -17,7 +16,7 @@ export class CustomDataSource extends ServerDataSource {
       'Content-Type': 'application/json',
       'Authorization': 'Token ' + this.parent.token_link, 
     });
-    let httpParams = this.createRequesParams();
+    let httpParams = new HttpParams();
     this.parent.loading = true;
     return this.http.get(this.conf.endPoint, { params: httpParams, observe: 'response', headers: reqHeader });
   }

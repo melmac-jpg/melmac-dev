@@ -1,4 +1,4 @@
-<div *ngIf="validate_check" class="container container-fluid" style="border: 1px solid #d7d7d7;border-radius: 5px;box-shadow: 3px 3px 3px darkgray;">
+﻿<div *ngIf="validate_check" class="container container-fluid" style="border: 1px solid #d7d7d7;border-radius: 5px;box-shadow: 3px 3px 3px darkgray;">
   <div class="row">
     <div class="col-12" style="display: flex;">
       <div  class="col-6 container-col" style="display: flex; align-items: center;">
@@ -20,17 +20,17 @@
         </button>
         <button type="button" nbButton [hidden]="openCheck || isAllSelected" status="primary" shape="rectangle"
             class="btn_eraser mr-2" (click)="checkAll()"
-            nbTooltip="Marcar todos (Página Actual)" nbTooltipStatus="default" size="small" style="float: right;">
+            nbTooltip="Marcar todos (PÃ¡gina Actual)" nbTooltipStatus="default" size="small" style="float: right;">
             <nb-icon icon="checkmark-square-2-outline"></nb-icon>
         </button>
         <!-- <button type="button" nbButton [hidden]="closeCheck" status="primary" shape="rectangle"
             class="btn_eraser mr-2" (click)="outCheckAll()"
-            nbTooltip="Desmarcar todos (Página Actual)" nbTooltipStatus="default" size="small" style="float: right;">
+            nbTooltip="Desmarcar todos (PÃ¡gina Actual)" nbTooltipStatus="default" size="small" style="float: right;">
             <nb-icon icon="close-square-outline"></nb-icon>
         </button> -->
         <button type="button" nbButton [hidden]="!isAllSelected" status="primary" shape="rectangle"
             class="btn_eraser mr-2" (click)="outCheckAll()"
-            nbTooltip="Desmarcar todos (Página Actual)" nbTooltipStatus="default" size="small" style="float: right;">
+            nbTooltip="Desmarcar todos (PÃ¡gina Actual)" nbTooltipStatus="default" size="small" style="float: right;">
             <nb-icon icon="close-square-outline"></nb-icon>
         </button>
       </div>
@@ -66,11 +66,11 @@
   </nb-card-header>
   <nb-card-body>
     <!-- <div style="float: right;">
-      Cantidad por página:
+      Cantidad por pÃ¡gina:
       <select (change)="onChangePerPage($event.target.value)">
         <option *ngFor="let op of perPage" [selected]="settings.pager.perPage" [value]="op">{{op}}</option>
       </select>
     </div> -->
-    <ng2-smart-table id="table-send" #table [settings]="settings" [source]="list_send" (userRowSelect)="onRowSelect($event)"></ng2-smart-table>
+    <angular2-smart-table id="table-send" #table [settings]="settings" [source]="list_send" (userRowSelect)="onRowSelect($event)"></angular2-smart-table>
   </nb-card-body>
 </nb-card>

@@ -1,6 +1,6 @@
-import { Component, ViewChild, OnInit } from '@angular/core';
+﻿import { Component, ViewChild, OnInit } from '@angular/core';
 import { AnswerService } from '../../../services/answer.service';
-import { LocalDataSource } from 'ng2-smart-table';
+import { LocalDataSource } from 'angular2-smart-table';
 import { Observable, of } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -49,7 +49,7 @@ export class AnswerHistoricalComponent implements OnInit {
             selectText: 'Todos...',
             list: [
               { value: 1, title: 'Web' },
-              { value: 2, title: 'Móvil' },
+              { value: 2, title: 'MÃ³vil' },
             ],
           },
         },
@@ -57,7 +57,7 @@ export class AnswerHistoricalComponent implements OnInit {
           if (cell == 1) {
             return 'Web';
           } else {
-            return 'Móvil';
+            return 'MÃ³vil';
           }
         },
       },

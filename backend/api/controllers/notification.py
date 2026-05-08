@@ -477,20 +477,21 @@ class Enrolment():
             profile_enterprise.user_id = user_id
             profile_enterprise.save()
         profile_image_val = Profile_Image.objects.filter(profile_id = profile_val.id).order_by('id')
-        image2 = profile_image_val.first().image
-        image = open(settings.MEDIA_ROOT + "/" + str(image2), "rb") #open binary file in read mode
-        image_read = image.read()
+        image2 = str(profile_image_val.first().image)
+        if image2.startswith('/'): image2 = image2[1:]
+        from django.core.files.storage import default_storage
+        with default_storage.open(image2, "rb") as image:
+            image_read = image.read()
         image_64_encode = base64.encodebytes(image_read)
         image_64_encode = image_64_encode.split()
         image_64_encode = "".join(map(str,image_64_encode))
         image_64_encode = image_64_encode.replace("'b'", "")
         image_64_encode = image_64_encode.replace("b'", "")
         image_64_encode = image_64_encode.replace("'", "")
-        doc_image = profile_image_val.last().image
-        image.close()
-
-        image = open(settings.MEDIA_ROOT + "/" + str(doc_image), "rb") #open binary file in read mode
-        image_read = image.read()
+        doc_image = str(profile_image_val.last().image)
+        if doc_image.startswith('/'): doc_image = doc_image[1:]
+        with default_storage.open(doc_image, "rb") as image:
+            image_read = image.read()
         doc_image = base64.encodebytes(image_read)
         doc_image = doc_image.split()
         doc_image = "".join(map(str,doc_image))
@@ -682,7 +683,11 @@ def send_email_signers_admin(enterprise_id, path_file, answer_form, consecutive,
         try:
             msg = EmailMultiAlternatives(subject, text_content, from_email, [to])
             msg.attach_alternative(html_message, "text/html")
-            msg.attach_file(settings.MEDIA_ROOT + '/' + path_file if settings.MEDIA_ROOT not in path_file else path_file)
+            from django.core.files.storage import default_storage
+            file_path = path_file.replace(settings.MEDIA_ROOT + '/', '') if settings.MEDIA_ROOT in path_file else path_file
+            if file_path.startswith('/'): file_path = file_path[1:]
+            if default_storage.exists(file_path):
+                msg.attach(file_path.split('/')[-1], default_storage.open(file_path, 'rb').read())
             msg.send()
         except Exception as err:
             print("Error envio PDF")
@@ -759,7 +764,11 @@ def send_email_signers_admin(enterprise_id, path_file, answer_form, consecutive,
         try:
             msg = EmailMultiAlternatives(subject, text_content, from_email, [to])
             msg.attach_alternative(html_message, "text/html")
-            msg.attach_file(settings.MEDIA_ROOT + '/' + path_file if settings.MEDIA_ROOT not in path_file else path_file)
+            from django.core.files.storage import default_storage
+            file_path = path_file.replace(settings.MEDIA_ROOT + '/', '') if settings.MEDIA_ROOT in path_file else path_file
+            if file_path.startswith('/'): file_path = file_path[1:]
+            if default_storage.exists(file_path):
+                msg.attach(file_path.split('/')[-1], default_storage.open(file_path, 'rb').read())
             msg.send()
         except Exception as err:
             print(err)
@@ -800,7 +809,11 @@ def send_email_signers_admin(enterprise_id, path_file, answer_form, consecutive,
         try:
             msg = EmailMultiAlternatives(subject, text_content, from_email, list(email_subprojectA))
             msg.attach_alternative(html_message, "text/html")
-            msg.attach_file(settings.MEDIA_ROOT + '/' + path_file if settings.MEDIA_ROOT not in path_file else path_file)
+            from django.core.files.storage import default_storage
+            file_path = path_file.replace(settings.MEDIA_ROOT + '/', '') if settings.MEDIA_ROOT in path_file else path_file
+            if file_path.startswith('/'): file_path = file_path[1:]
+            if default_storage.exists(file_path):
+                msg.attach(file_path.split('/')[-1], default_storage.open(file_path, 'rb').read())
             msg.send()
         except Exception as err:
             print("::::::::::::::::::::::::::::Exception email task")
@@ -809,7 +822,11 @@ def send_email_signers_admin(enterprise_id, path_file, answer_form, consecutive,
     try:
         msg = EmailMultiAlternatives(subject, text_content, from_email, list(admin_email))
         msg.attach_alternative(html_message, "text/html")
-        msg.attach_file(settings.MEDIA_ROOT + '/' + path_file if settings.MEDIA_ROOT not in path_file else path_file)
+        from django.core.files.storage import default_storage
+        file_path = path_file.replace(settings.MEDIA_ROOT + '/', '') if settings.MEDIA_ROOT in path_file else path_file
+        if file_path.startswith('/'): file_path = file_path[1:]
+        if default_storage.exists(file_path):
+            msg.attach(file_path.split('/')[-1], default_storage.open(file_path, 'rb').read())
         msg.send()
     except Exception as err:
         print("aqui")

@@ -1,4 +1,4 @@
-import { LocalDataSource } from 'ng2-smart-table';
+import { LocalDataSource } from 'angular2-smart-table';
 import { AdminService } from '../../../services/admin.service';
 import { Component, OnInit, Inject } from '@angular/core';
 import { NbComponentStatus, NbDialogRef, NbDialogService, NbGlobalPhysicalPosition, NbGlobalPosition, NbToastrConfig, NbToastrService } from '@nebular/theme';
@@ -6,7 +6,7 @@ import { MatDialog, MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dial
 
 import { OnChanges, SimpleChanges } from "@angular/core";
 import { FormControl } from "@angular/forms";
-import { DefaultFilter } from "ng2-smart-table";
+import { DefaultFilter } from "angular2-smart-table";
 import { debounceTime, distinctUntilChanged } from "rxjs/operators";
 
 @Component({
@@ -29,6 +29,7 @@ import { debounceTime, distinctUntilChanged } from "rxjs/operators";
 
 export class CustomInputTextFilterComponentPermit extends DefaultFilter implements OnInit, OnChanges {
   inputControl = new FormControl();
+  delay: number;
 
   constructor() {
     super();
@@ -59,7 +60,7 @@ export class CustomInputTextFilterComponentPermit extends DefaultFilter implemen
 export class PermitComponent implements OnInit {
 
   settings = {
-    noDataMessage: 'Lista de permisos vacía',
+    noDataMessage: 'Lista de permisos vacÃ­a',
     actions:{
       columnTitle: "Acciones",
       add: false,
@@ -83,7 +84,7 @@ export class PermitComponent implements OnInit {
         }
       },
       description: {
-        title: 'Descripción',
+        title: 'DescripciÃ³n',
         type: 'string',
         filter: {
           type: "custom",

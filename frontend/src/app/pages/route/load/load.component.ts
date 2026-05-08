@@ -7,7 +7,7 @@ import { Component, HostListener, OnInit, ViewChild } from '@angular/core';
 import { RoutingService } from '../../../services/routing.service';
 import { AdminService } from '../../../services/admin.service';
 import { Observable} from 'rxjs';
-import { Row } from 'ng2-smart-table/lib/lib/data-set/row';
+import { Row } from 'angular2-smart-table';
 import { pines } from '../../../usable/pines';
 
 const html2canvas = require('../../../../../node_modules/html2canvas');
@@ -53,7 +53,7 @@ export class LoadComponent implements OnInit {
   thirdForm: FormGroup;
   fourthForm: FormGroup;
 
-  inputMessagersModel:Number;
+  inputMessagersModel: number;
 
   messagers = []
   messagers_selected = {}
@@ -341,7 +341,7 @@ export class LoadComponent implements OnInit {
         } else {
           toast_type = "danger";
           title = "Error";
-          message = "No se logró cargar el archivo, intentalo de nuevo mas tarde";
+          message = "No se logrÃ³ cargar el archivo, intentalo de nuevo mas tarde";
           this.toastService.showToast(toast_type, title, message);
         }
 
@@ -657,7 +657,7 @@ export class LoadComponent implements OnInit {
           setTimeout(() => this.router.navigate(['/pages/route/view', {}]), 3000);
         } else {
           this.loading = false;
-          this.toastService.showToast('danger', 'Ha ocurrido algo inesperado', 'Por favor, intenta de nuevo más tarde');
+          this.toastService.showToast('danger', 'Ha ocurrido algo inesperado', 'Por favor, intenta de nuevo mÃ¡s tarde');
         }
       })
     } else {
@@ -667,7 +667,7 @@ export class LoadComponent implements OnInit {
   }
 
   openAddressInfoDialog(data){
-    this.dialogService.open(AddressInfoDialogComponent, {context:{data: {title: "Información de Dirección", address:data, parentComponent:this}}});
+    this.dialogService.open(AddressInfoDialogComponent, {context:{data: {title: "InformaciÃ³n de DirecciÃ³n", address:data, parentComponent:this}}});
   }
 
   openAddressRouteDialog(data_point){
@@ -767,7 +767,7 @@ export class AddressInfoDialogComponent implements OnInit{
 
   ngOnInit(): void {
     if (this.data.address == undefined){
-      this.data.parentComponent.toastService.showToast('warning', 'Oops! Ha ocurrido algo', 'Parece que no hemos podido mostrar correctamente la información de la dirección que seleccionaste, intentalo de nuevo.');
+      this.data.parentComponent.toastService.showToast('warning', 'Oops! Ha ocurrido algo', 'Parece que no hemos podido mostrar correctamente la informaciÃ³n de la direcciÃ³n que seleccionaste, intentalo de nuevo.');
       this.dialogRef.close();
     }
   }

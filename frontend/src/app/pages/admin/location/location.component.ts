@@ -1,12 +1,12 @@
 import { NbDialogService, NbDialogRef } from '@nebular/theme';
 import { AdminService } from './../../../services/admin.service';
 import { ToastService } from './../../../usable/toast.service';
-import { LocalDataSource } from 'ng2-smart-table';
+import { LocalDataSource } from 'angular2-smart-table';
 import { Component, OnInit } from '@angular/core';
 
 import { OnChanges, SimpleChanges } from "@angular/core";
 import { FormControl } from "@angular/forms";
-import { DefaultFilter } from "ng2-smart-table";
+import { DefaultFilter } from "angular2-smart-table";
 import { debounceTime, distinctUntilChanged } from "rxjs/operators";
 
 @Component({
@@ -29,6 +29,7 @@ import { debounceTime, distinctUntilChanged } from "rxjs/operators";
 
 export class CustomInputTextFilterComponentLocation extends DefaultFilter implements OnInit, OnChanges {
   inputControl = new FormControl();
+  delay: number;
 
   constructor() {
     super();
@@ -97,7 +98,7 @@ export class LocationComponent implements OnInit {
         }
       },
       address: {
-        title: 'Dirección',
+        title: 'DirecciÃ³n',
         type: 'string',
         filter: {
           type: "custom",
@@ -332,7 +333,7 @@ export class LocationDialogComponent implements OnInit{
     this.isDefault = checked;
   }
 
-  // No se a notificado esta funcion. ¡Pendiente por notificar que proceso hacer cuando se deshabilite! 
+  // No se a notificado esta funcion. Â¡Pendiente por notificar que proceso hacer cuando se deshabilite! 
   onDisable(event){
     this.data.parentComponent.toastService.showToast('warning', 'No se puede deshabilitar en este momento', 'Lo sentimos');
   }
@@ -379,7 +380,7 @@ export class LocationDialogComponent implements OnInit{
             if (response['status']){
               response['data']['state'] = true;
 
-              //Incluir nueva fila y actualización de la tabla
+              //Incluir nueva fila y actualizaciÃ³n de la tabla
               if (isDefault) {
                 this.data.parentComponent.source.getAll().then(value => {
                   value.forEach(element => {
@@ -427,7 +428,7 @@ export class LocationDialogComponent implements OnInit{
           this.data.parentComponent.getService().updateLocation(this.data.location.id, data).subscribe(response => {
             // console.log(response);
             if (response['status']){
-              //Incluir actualización de datos en la fila y actualización de la tabla
+              //Incluir actualizaciÃ³n de datos en la fila y actualizaciÃ³n de la tabla
               if (isDefault) {
                 this.data.parentComponent.source.getAll().then(value => {
                   value.forEach(element => {

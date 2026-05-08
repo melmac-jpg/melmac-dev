@@ -89,18 +89,16 @@ class PointsLoadingThread(Thread):
 
         enterprise = self.thread_ID.split('-')[1]
         self.total = sheet.max_row - 1
-        loc_file_name = '/dir.json'
-        path = settings.MEDIA_ROOT
-
-        if not os.path.exists(path):
-            os.makedirs(path)
-        path += loc_file_name
+        loc_file_name = 'dir.json'
+        path = loc_file_name
     
+        from django.core.files.storage import default_storage
         try:
             content_file = ""
-            with open(path, "r") as f:
-                content_file = f.read()        
-            loaded_addresses = json.loads(content_file)
+            if default_storage.exists(path):
+                with default_storage.open(path, "rb") as f:
+                    content_file = f.read().decode('utf-8')
+            loaded_addresses = json.loads(content_file) if content_file else []
         except:
             loaded_addresses = []
         list_addresses = { addr['address'] + ',' + addr['city']: addr for addr in loaded_addresses}
@@ -189,8 +187,10 @@ class PointsLoadingThread(Thread):
         points_list = {k: list(g) for k, g in itertools.groupby(sorted(data, key=get_attr), get_attr)}
         self.json_data['addresses'] = points_list
         
-        with open(path, "w") as f:
-            f.write(json.dumps(loaded_addresses))
+        from django.core.files.base import ContentFile
+        if default_storage.exists(path):
+            default_storage.delete(path)
+        default_storage.save(path, ContentFile(json.dumps(loaded_addresses).encode('utf-8')))
         
         self.done = True
         # print('json_data__________:::')

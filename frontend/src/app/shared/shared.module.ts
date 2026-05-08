@@ -7,6 +7,7 @@ import { InputShareDocumentComponent } from './components/input-share-document/i
 import { NbEvaIconsModule } from '@nebular/eva-icons';
 import { ThemeModule } from '../@theme/theme.module';
 import { DialogMassiveComponent } from './components/dialog-massive/dialog-massive.component';
+import { Angular2SmartTableModule } from 'angular2-smart-table';
 
 
 
@@ -23,7 +24,8 @@ import { DialogMassiveComponent } from './components/dialog-massive/dialog-massi
     NbIconModule,
     NbEvaIconsModule,
     NbTooltipModule,
-    NbButtonModule
+    NbButtonModule,
+    Angular2SmartTableModule
   ],
   declarations: [
     InputShareDocumentComponent,

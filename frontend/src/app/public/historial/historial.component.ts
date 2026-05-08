@@ -3,9 +3,9 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { AnswerService } from '../../services/answer.service';
 import { OnChanges, SimpleChanges } from "@angular/core";
 import { FormControl} from "@angular/forms";
-import { DefaultFilter } from "ng2-smart-table";
+import { DefaultFilter } from "angular2-smart-table";
 import { debounceTime, distinctUntilChanged} from "rxjs/operators";
-import { ViewCell } from 'ng2-smart-table';
+
 import { HttpClient } from '@angular/common/http';
 import { BASE_URL } from '../../services/site.service';
 import { CustomDataSource } from './custom.dataSource';
@@ -17,7 +17,7 @@ import { SharedService } from '../shared.service';
     <nb-icon icon="more-vertical-outline"></nb-icon>
   </button>`,
 })
-export class CustomActionRenderComponent implements ViewCell, OnInit, OnDestroy {
+export class CustomActionRenderComponent implements OnInit, OnDestroy {
 
   inactive = false;
   renderValue: string;
@@ -74,6 +74,7 @@ export class CustomActionRenderComponent implements ViewCell, OnInit, OnDestroy 
 
 export class CustomInputTextFilterComponentAnswer extends DefaultFilter implements OnInit, OnChanges {
   inputControl = new FormControl();
+  delay: number;
 
   constructor() {
     super();
@@ -120,6 +121,7 @@ export class CustomInputDateFilterComponentAnswer extends DefaultFilter implemen
   inputTextControl = new FormControl();
   change_value = true;
   value = '';
+  delay: number;
   constructor() {
     super();
   }
@@ -254,7 +256,7 @@ export class HistorialComponent implements OnInit {
         }
       },
       creation_date: {
-        title: 'Fecha de Envío',
+        title: 'Fecha de EnvÃ­o',
         valuePrepareFunction: function(cell, row) {
           let date = new Date(cell);
           let text = date.toLocaleString("es-CO");
@@ -278,7 +280,7 @@ export class HistorialComponent implements OnInit {
             if (cell == 1)
               return 'Web';
             else if (cell == 2)
-              return 'Móvil';
+              return 'MÃ³vil';
           }
           return 'N/A'
         },
@@ -288,13 +290,13 @@ export class HistorialComponent implements OnInit {
             selectText: 'Origen',
             list: [
               {value: 1, title: 'Web'},
-              {value: 2, title: 'Móvil'},
+              {value: 2, title: 'MÃ³vil'},
             ],
           },
         }
       },
       online: {
-        title: 'Tipo de Conexión',
+        title: 'Tipo de ConexiÃ³n',
         valuePrepareFunction: function(cell, row) {
           if (cell != undefined){
             if (cell)
@@ -307,7 +309,7 @@ export class HistorialComponent implements OnInit {
         filter: {
           type: 'list',
           config: {
-            selectText: 'Seleccione una opción',
+            selectText: 'Seleccione una opciÃ³n',
             list: [
               {value: true, title: 'Online'},
               {value: false, title: 'Offline'},

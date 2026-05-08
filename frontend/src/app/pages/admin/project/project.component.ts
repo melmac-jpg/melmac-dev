@@ -2,13 +2,13 @@ import { ConfirmDialog } from './../role/role.component';
 import { NbDialogService } from '@nebular/theme';
 import { AdminService } from '../../../services/admin.service';
 import { Component, OnInit } from '@angular/core';
-import { LocalDataSource } from 'ng2-smart-table';
+import { LocalDataSource } from 'angular2-smart-table';
 import { ToastService } from '../../../usable/toast.service';
 
 
 import { OnChanges, SimpleChanges } from "@angular/core";
 import { FormControl } from "@angular/forms";
-import { DefaultFilter } from "ng2-smart-table";
+import { DefaultFilter } from "angular2-smart-table";
 import { debounceTime, distinctUntilChanged } from "rxjs/operators";
 
 @Component({
@@ -31,6 +31,7 @@ import { debounceTime, distinctUntilChanged } from "rxjs/operators";
 
 export class CustomInputTextFilterComponentProject extends DefaultFilter implements OnInit, OnChanges {
   inputControl = new FormControl();
+  delay: number;
 
   constructor() {
     super();
@@ -99,7 +100,7 @@ export class ProjectComponent implements OnInit {
         }
       },
       description: {
-        title: 'Descripción',
+        title: 'DescripciÃ³n',
         type: 'string',
         filter: {
           type: "custom",
@@ -223,13 +224,13 @@ export class ProjectComponent implements OnInit {
       if (!['id', 'description'].includes(key) && data != '' && data != null) {
         if (key == 'name') {
           if (data.length < 5 || data.length > 128) {
-            this.toastService.showToast('danger', 'Error', 'Datos erroneos ' + this.settings['columns'][key].title + ', tamaño invalido, debe tener mas de 5 caracteres');
+            this.toastService.showToast('danger', 'Error', 'Datos erroneos ' + this.settings['columns'][key].title + ', tamaÃ±o invalido, debe tener mas de 5 caracteres');
             data_validate = false;
           }
         }
         if (key == "identifier"){
           if (data.length < 3 || data.length > 10) {
-            this.toastService.showToast('danger', 'Error', 'Datos erroneos ' + this.settings['columns'][key].title + ', tamaño invalido, debe ser de 3 a 10 caracteres');
+            this.toastService.showToast('danger', 'Error', 'Datos erroneos ' + this.settings['columns'][key].title + ', tamaÃ±o invalido, debe ser de 3 a 10 caracteres');
             data_validate = false;
           }
         }

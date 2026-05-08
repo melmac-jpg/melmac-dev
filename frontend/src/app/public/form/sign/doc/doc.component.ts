@@ -24,7 +24,7 @@ export class DocComponent implements OnInit {
   @ViewChild('fileUpload') myInputVariable: ElementRef;
   @ViewChild('backUpload') myInputVariable2: ElementRef;
   @ViewChild("video")  public video: ElementRef;
-  recognition!: SpeechRecognition;
+  recognition!: any;
 
   // Tamañao del video
   WIDTH = 533;
@@ -679,7 +679,7 @@ export class DocComponent implements OnInit {
       this.recognition.continuous = true; // Mantener la escucha
       this.recognition.interimResults = false;
 
-      this.recognition.onresult = (event: SpeechRecognitionEvent) => {
+      this.recognition.onresult = (event: any) => {
         const transcript = event.results[0][0].transcript.toLowerCase();
         //console.log('Comando reconocido:', transcript);
 
@@ -799,7 +799,7 @@ export class DocComponent implements OnInit {
 
   async startCamera2() {
     //console.log("25A")
-    navigator.permissions.query({ name: 'camera' }).then((permissionStatus) => {
+    navigator.permissions.query({ name: 'camera' as any }).then((permissionStatus) => {
       //console.log(permissionStatus.state)
       if (permissionStatus.state === 'denied') {
         // Mostrar un mensaje al usuario sobre cómo habilitar manualmente el permiso

@@ -1,8 +1,8 @@
-import { Router } from '@angular/router';
+﻿import { Router } from '@angular/router';
 import { ToastService } from './../../../usable/toast.service';
 import { RoutingService } from './../../../services/routing.service';
 import { NbComponentStatus, NbMenuService } from '@nebular/theme';
-import { LocalDataSource } from 'ng2-smart-table';
+import { LocalDataSource } from 'angular2-smart-table';
 import { Component, OnInit } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { filter, map } from 'rxjs/operators';
@@ -60,8 +60,8 @@ export class ViewComponent implements OnInit {
             list:[
               {value:0, title:"Procesando Archivo"},
               {value:1, title:"Direcciones procesadas"},
-              {value:2, title:"Generación de Rutas"},
-              {value:3, title:"En espera de asignación"},
+              {value:2, title:"GeneraciÃ³n de Rutas"},
+              {value:3, title:"En espera de asignaciÃ³n"},
             ]
           }
         },
@@ -72,9 +72,9 @@ export class ViewComponent implements OnInit {
             case 1:
               return 'Direcciones procesadas';
             case 2:
-              return 'Generación de Rutas';
+              return 'GeneraciÃ³n de Rutas';
             case 3:
-              return 'En espera de asignación';
+              return 'En espera de asignaciÃ³n';
             default:
               return 'N/A'
           }

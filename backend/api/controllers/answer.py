@@ -741,7 +741,8 @@ class AnswerList(APIView):
 def save_pdf_answer(answer_form_val, user_val):
     try:
     # guardar pdf.
-        media_path = settings.MEDIA_ROOT + '/'
+        from django.core.files.storage import default_storage
+        from django.core.files.base import ContentFile
         file_path_table =  sign_doc_directory_path(user_val.enterprise_id, str(answer_form_val.id))
         if answer_form_val.form_enterprise.digital:
             # Cuando sea digital
@@ -759,12 +760,16 @@ def save_pdf_answer(answer_form_val, user_val):
                 temporal['form_field_id']: {'value': temporal['value'] ,'id': temporal['id']} for temporal in list(answer_field_values)
             }
             overlay_pdf_path, result = generate_pdf_digital(answer_form_val.form_enterprise, answer_form_val.id, answer_field_values, sign=answer_form_val.doc_hash)
-            shutil.copy(result, media_path + file_path_table)
+            
+            with open(result, 'rb') as f:
+                if default_storage.exists(file_path_table):
+                    default_storage.delete(file_path_table)
+                default_storage.save(file_path_table, ContentFile(f.read()))
         else:
             result = generate_pdf_from_data(answer_form_val.created_by, 0, answer_form_val.id, logo=user_val.enterprise.logo if user_val else answer_form_val.enterprise.logo, sign=answer_form_val.doc_hash)
-            with open(media_path + file_path_table, 'wb+') as f:
-                f.write(result.content)
-                f.close()
+            if default_storage.exists(file_path_table):
+                default_storage.delete(file_path_table)
+            default_storage.save(file_path_table, ContentFile(result.content))
 
         # Guardar en la tabla
         try:
@@ -1618,6 +1623,8 @@ def Restrictive(answer_form_val, form_id, document, val_field, typed=1):
     value.save()
 
 def handle_uploaded_file(f, field, enterprise, answer_id, envelope=False):
+    from django.core.files.storage import default_storage
+    from django.core.files.base import ContentFile
     ext = f.name.split('.')[-1]
     now_time = datetime.now(tz=TZ_INFO).strftime("%d%m%Y")
     loc_file_name = str(field) + '_' + now_time + '.' + ext
@@ -1625,15 +1632,16 @@ def handle_uploaded_file(f, field, enterprise, answer_id, envelope=False):
     if envelope:
         folder_answer = '/answer_envelope/'
     folder = '/' + str(enterprise) + folder_answer + str(answer_id) + '/'
-    path = settings.MEDIA_ROOT + folder
+    path = folder + loc_file_name
+    if path.startswith('/'): path = path[1:]
 
-    if not os.path.exists(path):
-        os.makedirs(path)
-    path += loc_file_name
-
-    with open(path, 'wb+') as destination:
-        for chunk in f.chunks():
-            destination.write(chunk)
+    file_content = b""
+    for chunk in f.chunks():
+        file_content += chunk
+    
+    if default_storage.exists(path):
+        default_storage.delete(path)
+    default_storage.save(path, ContentFile(file_content))
     return folder + loc_file_name
 
 def handle_drawn_signature(bArray, field, enterprise, answer_id, envelope=False, ext = 'png'):
@@ -1675,14 +1683,16 @@ def handle_drawn_signature(bArray, field, enterprise, answer_id, envelope=False,
     if envelope:
         folder_answer = '/answer_envelope/'
     folder = '/' + str(enterprise) + folder_answer + str(answer_id) + '/'
-    path = settings.MEDIA_ROOT + folder
+    
+    from django.core.files.storage import default_storage
+    from django.core.files.base import ContentFile
+    path = folder + loc_file_name
+    if path.startswith('/'): path = path[1:]
 
-    if not os.path.exists(path):
-        os.makedirs(path)
-    path += loc_file_name
-
-    with open(path, 'wb+') as destination:
-        destination.write(base64.decodebytes(bytearray(bArray.replace('data:image/'+ext+';base64,','').encode())))
+    file_content = base64.decodebytes(bytearray(bArray.replace('data:image/'+ext+';base64,','').encode()))
+    if default_storage.exists(path):
+        default_storage.delete(path)
+    default_storage.save(path, ContentFile(file_content))
     return folder + loc_file_name
 
 class AnswerFormList(APIView):
@@ -2241,7 +2251,7 @@ def get_answer_version(answer_form_val):
                     if field_form['field_type'] == '10':
                         try:
                             spd_val = Sign_Profile_Document.objects.get(answer_id=answer_field_val.id)
-                            img_answer = settings.MEDIA_ROOT + '/' + spd_val.qr_file
+                            img_answer = spd_val.qr_file
                             profile = spd_val.profile.id
                             identification = spd_val.profile.identification
                         except Sign_Profile_Document.DoesNotExist:
@@ -2251,7 +2261,7 @@ def get_answer_version(answer_form_val):
                     elif field_form['field_type'] == '18':
                         try:
                             pro_doc_val = Profile_document.objects.get(answer_id=answer_field_val.id)
-                            img_answer = settings.MEDIA_ROOT + '/' + pro_doc_val.qr_file
+                            img_answer = pro_doc_val.qr_file
                             profile = pro_doc_val.id
                             identification = pro_doc_val.identification
                         except Profile_document.DoesNotExist:
@@ -2261,7 +2271,7 @@ def get_answer_version(answer_form_val):
                     elif field_form['field_type'] == '22':
                         try:
                             otp_val = Sign_OTP_Document.objects.get(answer_id=answer_field_val.id)
-                            img_answer = settings.MEDIA_ROOT + '/' + otp_val.qr_file
+                            img_answer = otp_val.qr_file
                             profile = ''
                             identification = ''
                         except Sign_OTP_Document.DoesNotExist:
@@ -2328,11 +2338,10 @@ def get_asnwer_field(answer_form_id, field_form, list_field_values, online, sign
             answer = settings.URL + 'media' + answer_field_val.value
         elif field_form.field_type_id in [7, 9] or (field_form.field_type_id == 10 and not online):
             if sign:
-                answer = image_to_base64(settings.MEDIA_ROOT +
-                                     answer_field_val.value)
+                answer = image_to_base64(answer_field_val.value)
             else:
                 #answer = settings.URL + 'media' + answer_field_val.value
-                answer = image_to_base64(settings.MEDIA_ROOT + answer_field_val.value)
+                answer = image_to_base64(answer_field_val.value)
         elif field_form.field_type_id == 17:
             # Campos de tipo tabla
             answer = {
@@ -2383,7 +2392,7 @@ def get_asnwer_field(answer_form_id, field_form, list_field_values, online, sign
                 try:
                     spd_val = Sign_Profile_Document.objects.get(answer_id=answer_field_val.id)
                     if sign:
-                        img_answer = settings.MEDIA_ROOT + '/' + spd_val.qr_file
+                        img_answer = spd_val.qr_file
                     else:
                         img_answer = settings.URL + 'media/' + spd_val.qr_file
                     profile = spd_val.profile.id
@@ -2396,7 +2405,7 @@ def get_asnwer_field(answer_form_id, field_form, list_field_values, online, sign
                 try:
                     pro_doc_val = Profile_document.objects.get(answer_id=answer_field_val.id)
                     if sign:
-                        img_answer = settings.MEDIA_ROOT + '/' + pro_doc_val.qr_file
+                        img_answer = pro_doc_val.qr_file
                     else:
                         img_answer = settings.URL + 'media/' + pro_doc_val.qr_file
                     profile = pro_doc_val.id
@@ -2446,7 +2455,7 @@ def get_asnwer_field(answer_form_id, field_form, list_field_values, online, sign
                                 None, answer_form_val.form_enterprise_id)
 
                                 if sign:
-                                    img_answer = settings.MEDIA_ROOT + '/' + pro_doc_val.qr_file
+                                    img_answer = pro_doc_val.qr_file
                                 else:
                                     img_answer = settings.URL + 'media/' + pro_doc_val.qr_file
                                 profile = pro_doc_val.id
@@ -2457,7 +2466,7 @@ def get_asnwer_field(answer_form_id, field_form, list_field_values, online, sign
                 try:
                     otp_val = Sign_OTP_Document.objects.get(answer_id=answer_field_val.id)
                     if sign:
-                        img_answer = settings.MEDIA_ROOT + '/' + otp_val.qr_file
+                        img_answer = otp_val.qr_file
                     else:
                         img_answer = settings.URL + 'media/' + otp_val.qr_file
                     profile = ''
@@ -2530,8 +2539,10 @@ def get_pdf(request, consecutive, pk):
                 doc_val = Signed_Document.objects.get(answer_form=pk, status=True)
             else:
                 doc_val = Signed_Document_Consecutive.objects.get(answer_consecutive=pk, status=True)
-            result_pdf_path = '{}/{}'.format(settings.MEDIA_ROOT, doc_val.pdf_path)
-            with open(result_pdf_path, 'rb') as f:
+            from django.core.files.storage import default_storage
+            result_pdf_path = str(doc_val.pdf_path)
+            if result_pdf_path.startswith('/'): result_pdf_path = result_pdf_path[1:]
+            with default_storage.open(result_pdf_path, 'rb') as f:
                 file_data = f.read()
             response = HttpResponse(file_data, content_type='application/pdf')
             response['Content-Disposition'] = 'attachment; filename=form.pdf'
@@ -2613,8 +2624,10 @@ def get_digital_pdf(request, consecutive, pk):
                     doc_val = Signed_Document_Consecutive.objects.get(answer_consecutive=pk, status=True)
             except:
                 doc_val = Document_Without_Sing.objects.get(answer_form=pk, status=True)
-            result_pdf_path = '{}/{}'.format(settings.MEDIA_ROOT, doc_val.pdf_path)
-            with open(result_pdf_path, 'rb') as f:
+            from django.core.files.storage import default_storage
+            result_pdf_path = str(doc_val.pdf_path)
+            if result_pdf_path.startswith('/'): result_pdf_path = result_pdf_path[1:]
+            with default_storage.open(result_pdf_path, 'rb') as f:
                 file_data = f.read()
             response = HttpResponse(file_data, content_type='application/pdf')
             response['Content-Disposition'] = 'attachment; filename=form.pdf'
@@ -2716,9 +2729,13 @@ def get_digital_pdf(request, consecutive, pk):
 
 def generate_pdf_digital(form_val, num, answer_values, temporal=False, files_data=None, sign=False, previous=False):
     # Plantilla del documento digital
+    from django.core.files.storage import default_storage
+    import io
     form_digital_val = Form_Digital.objects.get(form_enterprise=form_val)
-    pdf_template_file = settings.MEDIA_ROOT + '/' + str(form_digital_val.template)
-    pdf_template = PdfFileReader(open(pdf_template_file, 'rb'))
+    pdf_template_file = str(form_digital_val.template)
+    if pdf_template_file.startswith('/'): pdf_template_file = pdf_template_file[1:]
+    with default_storage.open(pdf_template_file, 'rb') as pf:
+        pdf_template = PdfFileReader(io.BytesIO(pf.read()))
 
     medidas = pdf_template.getPage(0).mediaBox
     num_pages = pdf_template.getNumPages()
@@ -2829,7 +2846,7 @@ def generate_pdf_digital(form_val, num, answer_values, temporal=False, files_dat
                                 answer = date_answer[0]
                 elif field['field_type'] in [7, 8, 9]:
                     if answer != '' and not temporal:
-                        answer = settings.MEDIA_ROOT + answer
+                        if answer.startswith('/'): answer = answer[1:]
                 elif field['field_type'] == 11:
                     if answer != '':
                         date_answer = answer.split('-')
@@ -2848,13 +2865,13 @@ def generate_pdf_digital(form_val, num, answer_values, temporal=False, files_dat
                     if field['field_type'] == 10:
                         try:
                             spd_val = Sign_Profile_Document.objects.get(answer_id=answer_id)
-                            img_answer = settings.MEDIA_ROOT +  '/' + spd_val.qr_file
+                            img_answer = spd_val.qr_file
                         except Sign_Profile_Document.DoesNotExist:
                             img_answer = ''
                     elif field['field_type'] == 18:
                         try:
                             pro_doc_val = Profile_document.objects.get(answer_id=answer_id)
-                            img_answer = settings.MEDIA_ROOT +  '/' + pro_doc_val.qr_file
+                            img_answer = pro_doc_val.qr_file
                         except Profile_document.DoesNotExist:
                             img_answer = ''
                             # Borrar Temporal
@@ -2896,7 +2913,7 @@ def generate_pdf_digital(form_val, num, answer_values, temporal=False, files_dat
                                             'response_data': 'Form: {}, Field: {}, Answer: {}'.format(answer_form_val.form_enterprise_id, answer_field_val.form_field_id, answer_form_val.id)
                                         },
                                         None, answer_form_val.form_enterprise_id)
-                                        img_answer = settings.MEDIA_ROOT +  '/' + pro_doc_val.qr_file
+                                        img_answer = pro_doc_val.qr_file
                                     except Profile_document.DoesNotExist:
                                         pass
                     elif field['field_type'] == 22:
@@ -2964,7 +2981,7 @@ def generate_pdf_digital(form_val, num, answer_values, temporal=False, files_dat
                             elif fields_column_ids[int(field_column)] == 7:
                                 column_type_sign = True
                                 if answer != '' and not temporal:
-                                    answer = settings.MEDIA_ROOT + answer
+                                    if answer.startswith('/'): answer = answer[1:]
                             elif fields_column_ids[int(field_column)] in [1,2,5,6]:
                                 line_option = True
 
@@ -3073,9 +3090,17 @@ def generate_pdf_digital(form_val, num, answer_values, temporal=False, files_dat
                                 split_value = value_answer.split('.')
                                 extension = split_value[1].lower()
                                 if extension in ['jpg', 'jpeg', 'png', 'gif']:
-                                    pdf.image(settings.MEDIA_ROOT + value_answer, x=left, y=top, w=width, h=height, type=extension, link = '')
+                                    from django.core.files.storage import default_storage
+                                    import tempfile
+                                    val_ans = value_answer[1:] if value_answer.startswith('/') else value_answer
+                                    with default_storage.open(val_ans, 'rb') as img_f:
+                                        with tempfile.NamedTemporaryFile(delete=False, suffix='.' + extension) as tmp_img:
+                                            tmp_img.write(img_f.read())
+                                            tmp_img_path = tmp_img.name
+                                    pdf.image(tmp_img_path, x=left, y=top, w=width, h=height, type=extension, link = '')
+                                    os.remove(tmp_img_path)
                                 # Se elimina la imagen temporal
-                                os.remove(settings.MEDIA_ROOT + value_answer)
+                                default_storage.delete(val_ans)
                         except Exception as er:
                             pass
 
@@ -3121,10 +3146,8 @@ def generate_pdf_digital(form_val, num, answer_values, temporal=False, files_dat
     overlay_pdf_name = 'temp_' + str(num) + '_' + str(datetime.now().strftime("%d%m%Y-%H%M%S-%f")) + "." + 'pdf'
     result_pdf_name = 'result_' + str(num) + '_' + str(datetime.now().strftime("%d%m%Y-%H%M%S-%f")) + "." + 'pdf'
     # Carpeta temporal de los archivos
-    folder = str(form_val.enterprise_id) + '/digital/temporal/'
-    path = settings.MEDIA_ROOT + '/' + folder
-    if not os.path.exists(path):
-        os.makedirs(path)
+    import tempfile
+    path = tempfile.gettempdir() + '/'
     # Ubicación de los archivos
     overlay_pdf_path = path + overlay_pdf_name
     result_pdf_path = path + result_pdf_name
@@ -3312,7 +3335,16 @@ class MassiveFormAsnwer(APIView):
                             form_val.description = 'Documento Cargado'
                             form_val.save()
 
-                        path = settings.MEDIA_ROOT + '/' + str(massive_val.template)
+                        from django.core.files.storage import default_storage
+                        import tempfile
+                        path = str(massive_val.template)
+                        if path.startswith('/'): path = path[1:]
+                        if default_storage.exists(path):
+                            with default_storage.open(path, 'rb') as f:
+                                with tempfile.NamedTemporaryFile(delete=False, suffix='.xlsx') as tmp:
+                                    tmp.write(f.read())
+                                    path = tmp.name
+                        
                         xlsx = pandas.ExcelFile(path)
                         if len(xlsx.sheet_names) > 0:
                             data_frame = pandas.read_excel(path)
@@ -3459,14 +3491,9 @@ def sign_doc_digitally(user_val, enterprise, form_answer, consecutive_answer=Fal
             'data': 'Form: {}, Answer: {}'.format(enterprise, str(form_answer.id) + ('-' + str(consecutive_answer.id) if consecutive_answer else '')),
         }, None, enterprise)
     # Rutas de archivos temporales y finales
-    media_path = settings.MEDIA_ROOT + '/'
     path, final_path = sign_doc_directory_path(enterprise, consecutive_answer.id if consecutive_answer else form_answer.id , include_path=True)
 
     file_path = sign_doc_directory_path(enterprise, 'temp_' + str(consecutive_answer.id if consecutive_answer else form_answer.id))
-
-    # crear la ruta si no existe
-    if not os.path.exists(media_path + path):
-        os.makedirs(media_path + path)
 
     # Consecutivo
     if consecutive_answer:
@@ -3560,10 +3587,10 @@ def sign_doc_digitally(user_val, enterprise, form_answer, consecutive_answer=Fal
                     'data': 'Form: {}, Answer: {}'.format(form_answer.form_enterprise_id, str(form_answer.id) + ('-' + str(consecutive_answer) if consecutive_answer else '')),
                 }, None, enterprise)
             result = generate_pdf_from_data(form_answer.created_by, 0, form_answer.id, logo=user_val.enterprise.logo if user_val else form_val.enterprise.logo, sign=form_answer.doc_hash)
-            temp_file_path = media_path + file_path
-            with open(temp_file_path, 'wb+') as f:
-                f.write(result.content)
-                f.close()
+            import tempfile
+            with tempfile.NamedTemporaryFile(delete=False, suffix='.pdf') as tmp:
+                tmp.write(result.content)
+                temp_file_path = tmp.name
         register_log(
             {
                 'action': 'Creacion de PDF Temporal para firmado' + (' - Digital' if form_answer.form_enterprise.digital else '') + ' - Exitoso',
@@ -3578,13 +3605,14 @@ def sign_doc_digitally(user_val, enterprise, form_answer, consecutive_answer=Fal
 
 
 def sign_document(user_val, temp_file_path, final_path, form_answer, enterprise, consecutive=False):
-    media_path = settings.MEDIA_ROOT + '/'
-    # print(temp_file_path)
-    # print('===========================================================')
-    # print(final_path)
+    import tempfile
+    from django.core.files.storage import default_storage
+    from django.core.files.base import ContentFile
+    with tempfile.NamedTemporaryFile(delete=False, suffix='.pdf') as out_tmp:
+        out_tmp_path = out_tmp.name
 
     try:
-        if GSESigner().sign_doc(temp_file_path, media_path + final_path):
+        if GSESigner().sign_doc(temp_file_path, out_tmp_path):
             register_log(
                 {
                     'action': 'Primera Firma - GSE - Exitosa',
@@ -3636,7 +3664,7 @@ def sign_document(user_val, temp_file_path, final_path, form_answer, enterprise,
                     'url': 'answer',
                     'data': 'Form: {}, Answer: {}'.format(form_answer.form_enterprise_id, str(form_answer.id)),
                 }, None, enterprise)
-                if EcciSigner().sign_doc(media_path + final_path):
+                if EcciSigner().sign_doc(out_tmp_path):
                     register_log(
                         {
                             'action': 'Segunda Firma - ECCI - Exitosa',
@@ -3645,6 +3673,14 @@ def sign_document(user_val, temp_file_path, final_path, form_answer, enterprise,
                             'url': 'answer',
                             'data': 'Form: {}, Answer: {}'.format(form_answer.form_enterprise_id, str(form_answer.id)),
                         }, None, enterprise)
+                        
+            with open(out_tmp_path, 'rb') as f:
+                fn_path = final_path[1:] if final_path.startswith('/') else final_path
+                if default_storage.exists(fn_path):
+                    default_storage.delete(fn_path)
+                default_storage.save(fn_path, ContentFile(f.read()))
+            os.unlink(out_tmp_path)
+            
             return True
         else:
             raise Exception('Fallo Servicio GSE')
@@ -3837,13 +3873,21 @@ def create_sign_qr(enterprise, form, field, url):
     # Crear QR
     name = str(datetime.now().strftime("%d%m%Y-%H%M%S-%f")) + ".png"
     folder = str(enterprise) + '/answer_form/' + str(form) + '/' + str(field) + '/'
-    path = settings.MEDIA_ROOT + '/' + folder
-
-    if not os.path.exists(path):
-        os.makedirs(path)
-    path += name
-
-    create_qr(url, path)
+    from django.core.files.storage import default_storage
+    import tempfile
+    
+    with tempfile.NamedTemporaryFile(delete=False, suffix='.png') as tmp:
+        tmp_path = tmp.name
+    create_qr(url, tmp_path)
+    
+    path = folder + name
+    if path.startswith('/'): path = path[1:]
+    if default_storage.exists(path):
+        default_storage.delete(path)
+    with open(tmp_path, 'rb') as f:
+        from django.core.files.base import ContentFile
+        default_storage.save(path, ContentFile(f.read()))
+    os.remove(tmp_path)
 
     return folder + name
 
@@ -4063,19 +4107,12 @@ def export_as_excel(request, consecutive, pk):
 
         if columns and answers:
             df = pd.DataFrame(np.array([answers]), columns=columns)
-            file_path = os.path.join(settings.MEDIA_ROOT, str(user_val.enterprise_id), 'answer_form', 'temporal')
-
-            if not os.path.exists(file_path):
-                os.makedirs(file_path)
-
-            file_path = os.path.join(file_path, 'reporte'+ datetime.now().strftime('%Y%m%d_%H%M%S%f') + '.xlsx')
-            df.to_excel(file_path, index=False)
-            content = None
-            with open(file_path, 'rb') as f:
-                content = f.read()
+            import io
+            excel_io = io.BytesIO()
+            df.to_excel(excel_io, index=False)
+            content = excel_io.getvalue()
             response = HttpResponse(content, content_type='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')
             response['Content-Disposition'] = 'attachment; filename="{}"'.format('Subidas.xlsx')
-            os.unlink(file_path)
             return response
         return Response({'col': columns, 'ans': answers}, status=status.HTTP_200_OK)
     except User_Enterprise.DoesNotExist:
@@ -4578,18 +4615,12 @@ def export_as_excel_document(request):
         if col and ans and send_file:
             file = None
             df = pd.DataFrame(np.array(ans), columns=col)
-            file_path = os.path.join(settings.MEDIA_ROOT, str(user_val.enterprise_id), 'answer_form', 'temporal')
-
-            if not os.path.exists(file_path):
-                os.makedirs(file_path)
-
-            file_path = os.path.join(file_path, 'reporte'+ datetime.now().strftime('%Y%m%d_%H%M%S%f') + '.xlsx')
-            df.to_excel(file_path, index=False)
-            with open(file_path, 'rb') as f:
-                file = f.read()
+            import io
+            excel_io = io.BytesIO()
+            df.to_excel(excel_io, index=False)
+            file = excel_io.getvalue()
             response = HttpResponse(file, content_type='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')
             response['Content-Disposition'] = 'attachment; filename="{}"'.format('Reporte.xlsx')
-            os.unlink(file_path)
             return response
 
         data_table = {
@@ -4740,9 +4771,6 @@ def export_as_zip_pdf_document(request):
                 massive_zip_pdf_val.save()
 
                 folder = str(user_val.enterprise_id) + '/zip/' + str(massive_zip_pdf_val.id) + '/'
-                path = settings.MEDIA_ROOT + '/' + folder
-                if not os.path.exists(path):
-                    os.makedirs(path)
                 massive_zip_pdf_val.template_folder = folder
                 massive_zip_pdf_val.save()
 
@@ -4760,82 +4788,91 @@ def export_as_zip_pdf_document(request):
 
 def export_as_zip(user_val, form_val, massive_zip_pdf_val, answer_list):
     try:
-        media_path = settings.MEDIA_ROOT + '/'
+        from django.core.files.storage import default_storage
+        from django.core.files.base import ContentFile
+        import zipfile
+        import io
+        import tempfile
 
-        for answer in answer_list:
-            file_path = massive_zip_pdf_val.template_folder + str(answer) + "-" + form_val.name + ".pdf"
-            temp_file_path = media_path + file_path
+        zip_buffer = io.BytesIO()
+        with zipfile.ZipFile(zip_buffer, 'w', zipfile.ZIP_DEFLATED) as zip_file:
+            for answer in answer_list:
+                file_name = str(answer) + "-" + form_val.name + ".pdf"
+                pdf_content = None
 
-            try:
-                if form_val.consecutive:
-                    doc_val = Signed_Document_Consecutive.objects.get(answer_consecutive=answer, status=True)
-                else:
-                    doc_val = Signed_Document.objects.get(answer_form=answer, status=True)
-                result_pdf_path = '{}/{}'.format(settings.MEDIA_ROOT, doc_val.pdf_path)
-                # Hace una copia del archivo
-                shutil.copy(result_pdf_path, temp_file_path)
-
-            except Exception as err:
-                # Signed_File
                 try:
-                    doc_file_val = Document_Without_Sing.objects.get(answer_form=answer, status=True)
-                    result_pdf_path = '{}/{}'.format(settings.MEDIA_ROOT, doc_file_val.pdf_path)
-                    # copy file
-                    shutil.copy(result_pdf_path, temp_file_path)
-                except Document_Without_Sing.DoesNotExist:
-                    form_answer = Answer_Form.objects.get(id=answer)
-                    file_path_table =  sign_doc_directory_path(user_val.enterprise_id, str(form_answer.id))
-                    if form_val.digital:
-                        # When is Digital
-                        answer_field_values = Answer_Field.objects.filter(
-                            answer_form=form_answer
-                        ).select_related(
-                            'form_field',
-                        ).values(
-                            'id',
-                            'form_field_id',
-                            'value'
-                        )
-
-                        answer_field_values = {
-                            temporal['form_field_id']: {'value': temporal['value'] ,'id': temporal['id']} for temporal in list(answer_field_values)
-                        }
-                        overlay_pdf_path, result = generate_pdf_digital(form_val, form_answer.id, answer_field_values, sign=form_answer.doc_hash)
-                        shutil.copy(result, temp_file_path)
-                        shutil.copy(result, media_path + file_path_table)
+                    if form_val.consecutive:
+                        doc_val = Signed_Document_Consecutive.objects.get(answer_consecutive=answer, status=True)
                     else:
-                        result = generate_pdf_from_data(form_answer.created_by, 0, form_answer.id, logo=user_val.enterprise.logo if user_val else form_val.enterprise.logo, sign=form_answer.doc_hash)
+                        doc_val = Signed_Document.objects.get(answer_form=answer, status=True)
+                    
+                    result_pdf_path = str(doc_val.pdf_path)
+                    if result_pdf_path.startswith('/'): result_pdf_path = result_pdf_path[1:]
+                    with default_storage.open(result_pdf_path, 'rb') as f:
+                        pdf_content = f.read()
 
-                        with open(temp_file_path, 'wb+') as f:
-                            f.write(result.content)
-                            f.close()
+                except Exception as err:
+                    # Signed_File
+                    try:
+                        doc_file_val = Document_Without_Sing.objects.get(answer_form=answer, status=True)
+                        result_pdf_path = str(doc_file_val.pdf_path)
+                        if result_pdf_path.startswith('/'): result_pdf_path = result_pdf_path[1:]
+                        with default_storage.open(result_pdf_path, 'rb') as f:
+                            pdf_content = f.read()
+                    except Document_Without_Sing.DoesNotExist:
+                        form_answer = Answer_Form.objects.get(id=answer)
+                        file_path_table =  sign_doc_directory_path(user_val.enterprise_id, str(form_answer.id))
+                        if form_val.digital:
+                            # When is Digital
+                            answer_field_values = Answer_Field.objects.filter(
+                                answer_form=form_answer
+                            ).select_related(
+                                'form_field',
+                            ).values(
+                                'id',
+                                'form_field_id',
+                                'value'
+                            )
 
-                        with open(media_path + file_path_table, 'wb+') as f:
-                            f.write(result.content)
-                            f.close()
+                            answer_field_values = {
+                                temporal['form_field_id']: {'value': temporal['value'] ,'id': temporal['id']} for temporal in list(answer_field_values)
+                            }
+                            overlay_pdf_path, result = generate_pdf_digital(form_val, form_answer.id, answer_field_values, sign=form_answer.doc_hash)
+                            with open(result, 'rb') as f:
+                                pdf_content = f.read()
+                            
+                            if default_storage.exists(file_path_table):
+                                default_storage.delete(file_path_table)
+                            default_storage.save(file_path_table, ContentFile(pdf_content))
+                        else:
+                            result = generate_pdf_from_data(form_answer.created_by, 0, form_answer.id, logo=user_val.enterprise.logo if user_val else form_val.enterprise.logo, sign=form_answer.doc_hash)
 
-                    # Save Table
-                    doc_file_val = Document_Without_Sing()
-                    doc_file_val.answer_form_id = form_answer.id
-                    doc_file_val.pdf_path = file_path_table
-                    doc_file_val.save()
+                            pdf_content = result.content
+                            if default_storage.exists(file_path_table):
+                                default_storage.delete(file_path_table)
+                            default_storage.save(file_path_table, ContentFile(pdf_content))
 
-            massive_zip_pdf_val.success += 1
-            massive_zip_pdf_val.save()
+                        # Save Table
+                        doc_file_val = Document_Without_Sing()
+                        doc_file_val.answer_form_id = form_answer.id
+                        doc_file_val.pdf_path = file_path_table
+                        doc_file_val.save()
 
-        folder_path = media_path + massive_zip_pdf_val.template_folder
+                if pdf_content:
+                    zip_file.writestr(file_name, pdf_content)
+                massive_zip_pdf_val.success += 1
+                massive_zip_pdf_val.save()
+
         zip_filename = str(user_val.enterprise_id) + '/zip/' + str(massive_zip_pdf_val.id) + '.zip'
-        files_pdf = [archivo for archivo in os.listdir(folder_path) if archivo.endswith('.pdf')]
-
-        with zipfile.ZipFile(media_path + zip_filename, 'w') as zip_file:
-            for file_pdf in files_pdf:
-                ruta_pdf = os.path.join(folder_path, file_pdf)
-                zip_file.write(ruta_pdf, file_pdf)
+        if default_storage.exists(zip_filename):
+            default_storage.delete(zip_filename)
+        default_storage.save(zip_filename, ContentFile(zip_buffer.getvalue()))
 
         massive_zip_pdf_val.template_zip = zip_filename
         massive_zip_pdf_val.status = 1
         massive_zip_pdf_val.save()
-    except:
+    except Exception as e:
+        print(e)
         massive_zip_pdf_val.status = 2
         massive_zip_pdf_val.save()
 
@@ -4849,7 +4886,10 @@ def get_digital_pdf_to_zip(request, pk):
 
         try:
             massive_zip_pdf_val = Massive_Zip_Pdf.objects.get(id=pk, user=user_val, status=1)
-            with open(settings.MEDIA_ROOT + '/' + str(massive_zip_pdf_val.template_zip), 'rb') as f:
+            from django.core.files.storage import default_storage
+            zip_path = str(massive_zip_pdf_val.template_zip)
+            if zip_path.startswith('/'): zip_path = zip_path[1:]
+            with default_storage.open(zip_path, 'rb') as f:
                 file_data = f.read()
             response = HttpResponse(file_data, content_type='application/zip')
             response['Content-Disposition'] = 'attachment; filename=form.zip'

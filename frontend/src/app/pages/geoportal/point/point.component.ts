@@ -1,4 +1,4 @@
-import { LocalDataSource } from 'ng2-smart-table';
+﻿import { LocalDataSource } from 'angular2-smart-table';
 import { DatePipe } from '@angular/common';
 import { Component, HostListener, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
@@ -61,7 +61,7 @@ export class PointComponent implements OnInit {
         type: 'string',
       },
       description: {
-        title: 'Descripción',
+        title: 'DescripciÃ³n',
         type: 'string',
       },
       created_by: {
@@ -195,7 +195,7 @@ export class PointComponent implements OnInit {
         } else {
           toast_type = "danger";
           title = "Error";
-          message = "No se logró cargar el archivo, intentalo de nuevo mas tarde";
+          message = "No se logrÃ³ cargar el archivo, intentalo de nuevo mas tarde";
           this.toastService.showToast(toast_type, title, message);
         }
 
@@ -257,7 +257,7 @@ export class PointComponent implements OnInit {
   }
 
   openAddressInfoDialog(data) {
-    this.dialogService.open(AddressInfoDialogComponent, { context: { data: { title: "Información de Dirección", address: data, parentComponent: this, points: true } } });
+    this.dialogService.open(AddressInfoDialogComponent, { context: { data: { title: "InformaciÃ³n de DirecciÃ³n", address: data, parentComponent: this, points: true } } });
   }
 
   @HostListener('window:beforeunload', ['$event'])
@@ -287,7 +287,7 @@ export class AddressInfoDialogComponent implements OnInit{
 
   ngOnInit(): void {
     if (this.data.address == undefined){
-      this.data.parentComponent.toastService.showToast('warning', 'Oops! Ha ocurrido algo', 'Parece que no hemos podido mostrar correctamente la información de la dirección que seleccionaste, intentalo de nuevo.');
+      this.data.parentComponent.toastService.showToast('warning', 'Oops! Ha ocurrido algo', 'Parece que no hemos podido mostrar correctamente la informaciÃ³n de la direcciÃ³n que seleccionaste, intentalo de nuevo.');
       this.dialogRef.close();
     }
   }

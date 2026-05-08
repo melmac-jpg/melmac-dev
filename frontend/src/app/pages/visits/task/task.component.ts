@@ -1,10 +1,10 @@
-import { Component, OnInit } from '@angular/core';
+﻿import { Component, OnInit } from '@angular/core';
 import { NbDialogRef, NbDialogService } from '@nebular/theme';
 import { ModalsTaskComponent } from './modals-task/modals-task.component';
 import { VisitsService } from '../../../services/visits.service';
 import { SwitchService } from '../../../services/switch.service';
 import { ActivatedRoute, Router } from '@angular/router';
-import { LocalDataSource } from 'ng2-smart-table';
+import { LocalDataSource } from 'angular2-smart-table';
 import { FormService } from '../../../services/form.service';
 import { Location } from '@angular/common';
 
@@ -55,7 +55,7 @@ export class TaskComponent implements OnInit {
         type: 'string',
       },
       description: {
-        title: 'Descripción',
+        title: 'DescripciÃ³n',
         type: 'string',
       },
       initial_date: {
@@ -67,7 +67,7 @@ export class TaskComponent implements OnInit {
         type: 'string',
       },
       finish_hour: {
-        title: 'Hora finalización',
+        title: 'Hora finalizaciÃ³n',
         type: 'string',
       },
     },

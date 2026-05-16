@@ -125,7 +125,6 @@ def start_app(request):
         { 'id': 1, 'name': 'footer', 'value': '© Saroa SAS 2022' },
         { 'id': 2, 'name': 'footer_movil', 'value': '© Saroa SAS 2022' },
         { 'id': 3, 'name': 'version_store', 'value': '1.3.1' },
-        { 'id': 4, 'name': 'WS TOKEN', 'value': 'EAAffHZBogNjcBABWtAihgweVYGtZBXPM3ZBDj8ty8FEuZBf3UinKUUYfzcJeqWcgzI0DZA1sg7WRvS586kA6KeB82S3RrIlaeSfxEupO0Q6PBWAqIDS80vmxtkf8wBSFgTF6s3nCxd8DMyE5S0FfHfi2ZCiUmZAJH0hbIBFudeaQM0lNOhkzNW2bUZBiylEEDfpeHAvMKarwezm2ZAMTt7V5x' },
     ]
 
     for variable_plataform in data_variable_plataform:
